@@ -6,285 +6,6 @@ const CONFIG = {
 
 const N8N_STACK_LABEL = "Ready-to-Use n8n + Ubuntu LTS + PostgreSQL 16 + Auto-SSL";
 
-const TRANSLATIONS = {
-  en: {
-    pageTitle: "AXIS EDITION — Dedicated n8n Cloud VPS Servers in Sri Lanka",
-    skipLink: "Skip to content",
-    "nav.features": "Features",
-    "nav.pricing": "Pricing",
-    "nav.how": "How It Works",
-    "nav.faq": "FAQ",
-    "nav.orderWa": "Order on WhatsApp",
-    "hero.title": "Fast, Dedicated Cloud VPS & Ready-to-Use n8n Servers in Sri Lanka",
-    "hero.subtitle":
-      "Skip USD cards and complex Linux setup. Pay in LKR via Bank Transfer or LankaQR and get your own dedicated Europe (EU) server pre-configured with n8n, PostgreSQL, and automatic HTTPS.",
-    "hero.ctaPrimary": "View Packages",
-    "hero.ctaSecondary": "Chat on WhatsApp",
-    "hero.specRegion": "Europe (EU) Region",
-    "hero.specUbuntu": "Ubuntu Backed VPS",
-    "hero.specTraffic": "Unlimited Network Traffic (In & Out)",
-    "features.eyebrow": "Infrastructure & Stack",
-    "features.title": "Built for Reliable Automation & Speed",
-    "features.subtitle":
-      "Dedicated European compute engineered for n8n workflows, bots, and automation pipelines—with zero USD billing headaches.",
-    "features.card1Title": "100% Dedicated VPS",
-    "features.card1Desc":
-      "1 server per customer—never shared. Full resource isolation so no neighbor can slow down your workflows.",
-    "features.card2Title": "Production n8n Stack",
-    "features.card2Desc":
-      "Pre-installed with Docker, n8n (stable), PostgreSQL 16, and Caddy reverse proxy with automatic Let's Encrypt SSL.",
-    "features.card3Title": "Free Subdomain or Custom Domain",
-    "features.card3Desc":
-      "Get a ready HTTPS endpoint like <code>yourname.axisedition.com</code>, or connect your own domain with a single DNS A-record.",
-    "features.card4Title": "Automated Daily Backups",
-    "features.card4Desc":
-      "Rolling 7-day automated PostgreSQL backups and UFW firewall protection configured out of the box.",
-    "features.card5Title": "Local LKR Payments",
-    "features.card5Desc":
-      "Pay easily via Sri Lankan Bank Transfer or LankaQR. No international credit card required.",
-    "features.card6Title": "Sri Lanka Timezone Ready",
-    "features.card6Desc":
-      "Pre-configured to <code>Asia/Colombo</code> so scheduled workflows and cron triggers run on exact local time.",
-    "pricing.eyebrow": "Transparent Pricing",
-    "pricing.title": "Simple Short-Term Packages (LKR)",
-    "pricing.subtitle":
-      "4 vCPU | 8 GB RAM | 100 GB SSD | Unlimited Traffic • Europe (EU) Region",
-    "pricing.stackBanner":
-      "Ready-to-Use n8n Stack Included — Ubuntu LTS + PostgreSQL 16 + Docker + Auto-SSL",
-    "pricing.plan1Title": "1 Month",
-    "pricing.plan1Badge": "Flexible Start",
-    "pricing.plan1Rate": "Rs. 3,990 / month",
-    "pricing.plan1Btn": "Order 1-Month Plan",
-    "pricing.plan2Title": "2 Months",
-    "pricing.plan2Badge": "Save Rs. 990",
-    "pricing.plan2Rate": "Rs. 3,495 / month",
-    "pricing.plan2Btn": "Order 2-Month Plan",
-    "pricing.plan3Ribbon": "Best Value",
-    "pricing.plan3Title": "3 Months",
-    "pricing.plan3Badge": "Save Rs. 1,980",
-    "pricing.plan3Rate": "Rs. 3,330 / month",
-    "pricing.plan3Btn": "Order 3-Month Plan",
-    "pricing.cardSubtitle": "Dedicated EU n8n VPS + PostgreSQL 16 & Auto-SSL",
-    "pricing.feat1": "4 vCPU Cores • 8 GB RAM • 100 GB SSD",
-    "pricing.feat2": "Unlimited Network Traffic (In & Out) • Europe (EU)",
-    "pricing.feat3": "Ubuntu + n8n + Docker + Caddy SSL + Daily Backups",
-    "pricing.note":
-      "<strong>All-Inclusive n8n Setup:</strong> Pre-configured n8n + Auto-SSL included. Renewals stay at the same low server rate.",
-    "usecases.eyebrow": "Use Cases",
-    "usecases.title": "Best For",
-    "usecases.card1": "WhatsApp & Telegram AI Bots",
-    "usecases.card2": "Digital Marketing & Lead Automation (n8n)",
-    "usecases.card3": "AI Agents, Webhooks & API Workflows (n8n)",
-    "usecases.card4": "University Final-Year Projects & Labs",
-    "how.eyebrow": "Simple Onboarding",
-    "how.title": "How It Works",
-    "how.subtitle":
-      "Go from choosing a package to your own live HTTPS automation server in four quick steps.",
-    "how.step1Title": "Select a Package",
-    "how.step1Desc":
-      "Pick your 1, 2, or 3-month plan and click Order to message us on WhatsApp.",
-    "how.step2Title": "Verify & Pay in LKR",
-    "how.step2Desc":
-      "Complete a quick NIC verification and pay via local Bank Transfer or LankaQR.",
-    "how.step3Title": "Fast Provisioning",
-    "how.step3Desc":
-      "We deploy your dedicated EU server, firewall, Auto-SSL, and n8n stack.",
-    "how.step4Title": "Start Building",
-    "how.step4Desc":
-      "Receive your live <code>https://</code> link and create your own private owner account.",
-    "how.p1Tag": "Interactive Plan Preview",
-    "how.p1Title": "Choose Your Duration & Send Order",
-    "how.p1Cta": "Order Selected Plan",
-    "how.p2Tag": "100% Local Sri Lankan Payment",
-    "how.p2Title": "Quick NIC Check & Instant LKR Transfer",
-    "how.p2Qr": "LankaQR Scan",
-    "how.p2Bank": "Local Bank Transfer",
-    "how.p2NicTitle": "NIC Verification",
-    "how.p2NicBadge": "Verified & Clean",
-    "how.p2QrTitle": "LankaQR (LKR)",
-    "how.p2BankTitle": "Sri Lankan Bank Transfer",
-    "how.p2NoUsd": "No USD Card Needed",
-    "how.p3Tag": "Automated Server Stack",
-    "how.p3Title": "Dedicated EU Ubuntu + n8n Architecture",
-    "how.p3Replay": "Replay",
-    "how.p4Tag": "Live n8n Workspace",
-    "how.p4Title": "Your Private HTTPS Automation Canvas",
-    "how.p4Idle": "Click to simulate an execution",
-    "how.p4Running": "Running workflow...",
-    "how.p4Done": "Execution complete in 420ms",
-    "how.p4Run": "Test Workflow",
-    "how.stepLabel": "Step",
-    "how.waPreviewTemplate": "Hi AXIS EDITION, I would like to order the {plan} n8n VPS Plan ({price}).",
-    "faq.eyebrow": "Common Questions",
-    "faq.title": "Frequently Asked Questions",
-    "faq.q1": "Do I need a USD card to buy?",
-    "faq.a1": "No, 100% local LKR Bank Transfer or LankaQR.",
-    "faq.q2": "Can I connect my own custom domain?",
-    "faq.a2":
-      "Yes, either use a free <code>yourname.axisedition.com</code> subdomain or point your own domain via one DNS A-record.",
-    "faq.q3": "What does support cover?",
-    "faq.a3":
-      "We maintain server uptime, SSL, and container health. Building custom n8n workflows and third-party API debugging are handled by the client.",
-    "faq.q4": "Why is the server hosted in Europe (EU)?",
-    "faq.a4":
-      "EU data centers give the highest RAM/CPU value per rupee and fast routing to global APIs like OpenAI, Gemini, Google, and Meta/WhatsApp.",
-    "faq.q5": "Why is NIC verification required?",
-    "faq.a5":
-      "To keep our infrastructure clean and prevent abuse, spam, or illegal traffic.",
-    "faq.q6": "What happens when my package expires?",
-    "faq.a6":
-      "We send a WhatsApp reminder 5 days before expiry so you can easily renew for 1, 2, or 3 months.",
-    "cta.title": "Ready to Launch Your Dedicated n8n Server?",
-    "cta.subtitle":
-      "Get your Ubuntu-backed Europe n8n VPS in LKR—pre-configured with PostgreSQL 16 and automatic HTTPS.",
-    "cta.btn": "Order via WhatsApp",
-    "footer.notice":
-      "Dedicated n8n VPS rental & setup service. Strictly no DDoS, phishing, spam, or illegal activity. NIC verification required.",
-    "footer.facebook": "Facebook Page",
-    "footer.whatsapp": "WhatsApp",
-    "footer.euRegion": "Europe (EU) Servers",
-    "footer.copyright": "© 2026 AXIS EDITION. All rights reserved.",
-  },
-  si: {
-    pageTitle: "AXIS EDITION — ශ්‍රී ලංකාවේ Dedicated n8n Cloud VPS සර්වර්",
-    skipLink: "අන්තර්ගතයට යන්න",
-    "nav.features": "විශේෂාංග",
-    "nav.pricing": "මිල ගණන්",
-    "nav.how": "ක්‍රියාත්මක වන ආකාරය",
-    "nav.faq": "ප්‍රශ්න සහ පිළිතුරු",
-    "nav.orderWa": "WhatsApp හරහා ඇණවුම් කරන්න",
-    "hero.title": "ශ්‍රී ලංකාවේ වේගවත්, Dedicated Cloud VPS සහ Ready-to-Use n8n සර්වර්",
-    "hero.subtitle":
-      "USD කාඩ්පත් සහ සංකීර්ණ Linux සැකසුම් මඟහරින්න. බැංකු හුවමාරු හෝ LankaQR හරහා රුපියල් (LKR) වලින් ගෙවා, n8n, PostgreSQL සහ ස්වයංක්‍රීය HTTPS සමඟ පෙර-සකසන ලද ඔබේම Europe (EU) සර්වරය ලබා ගන්න.",
-    "hero.ctaPrimary": "පැකේජ බලන්න",
-    "hero.ctaSecondary": "WhatsApp හරහා කතා කරන්න",
-    "hero.specRegion": "යුරෝපීය (EU) කලාපය",
-    "hero.specUbuntu": "Ubuntu පාදක VPS",
-    "hero.specTraffic": "සීමාරහිත ජාල දත්ත (In & Out)",
-    "features.eyebrow": "යටිතල පහසුකම්",
-    "features.title": "විශ්වාසදායක ස්වයංක්‍රීයකරණය සහ වේගය සඳහා නිමවා ඇත",
-    "features.subtitle":
-      "USD ගෙවීම් කරදරයකින් තොරව n8n workflows, AI bots සහ automation සඳහාම සැකසූ Dedicated යුරෝපීය සර්වර්.",
-    "features.card1Title": "100% Dedicated VPS",
-    "features.card1Desc":
-      "එක් පාරිභෝගිකයෙකුට එක් සර්වරයක් පමණි—කිසිවිටෙක බෙදා නොගනී. වෙනත් අයගේ භාවිතය නිසා ඔබේ workflows මන්දගාමී නොවේ.",
-    "features.card2Title": "Production n8n Stack",
-    "features.card2Desc":
-      "Docker, n8n (stable), PostgreSQL 16 සහ ස්වයංක්‍රීය Let's Encrypt SSL සහිත Caddy reverse proxy පෙර-ස්ථාපනය කර ඇත.",
-    "features.card3Title": "නොමිලේ Subdomain හෝ Custom Domain",
-    "features.card3Desc":
-      "<code>yourname.axisedition.com</code> වැනි සූදානම් HTTPS ලිපිනයක් ලබාගන්න, නැතහොත් තනි DNS A-record එකකින් ඔබේම domain එක සම්බන්ධ කරන්න.",
-    "features.card4Title": "ස්වයංක්‍රීය දෛනික Backups",
-    "features.card4Desc":
-      "දින 7ක ස්වයංක්‍රීය PostgreSQL backups සහ UFW firewall ආරක්ෂාව මුල සිටම සකසා ඇත.",
-    "features.card5Title": "දේශීය LKR ගෙවීම්",
-    "features.card5Desc":
-      "ශ්‍රී ලාංකික බැංකු හුවමාරු හෝ LankaQR හරහා පහසුවෙන් ගෙවන්න. ජාත්‍යන්තර ක්‍රෙඩිට් කාඩ්පත් අවශ්‍ය නොවේ.",
-    "features.card6Title": "ශ්‍රී ලංකා වේලා කලාපයට සූදානම්",
-    "features.card6Desc":
-      "<code>Asia/Colombo</code> වේලා කලාපයට පෙර-සකසා ඇති බැවින් scheduled workflows සහ cron triggers නිවැරදි දේශීය වේලාවට ක්‍රියාත්මක වේ.",
-    "pricing.eyebrow": "විනිවිද පෙනෙන මිල ගණන්",
-    "pricing.title": "සරල කෙටි කාලීන පැකේජ (LKR)",
-    "pricing.subtitle":
-      "4 vCPU | 8 GB RAM | 100 GB SSD | සීමාරහිත දත්ත • Europe (EU) කලාපය",
-    "pricing.stackBanner":
-      "Ready-to-Use n8n Stack ඇතුළත් — Ubuntu LTS + PostgreSQL 16 + Docker + Auto-SSL",
-    "pricing.plan1Title": "මාස 1",
-    "pricing.plan1Badge": "නම්‍යශීලී ඇරඹුම",
-    "pricing.plan1Rate": "රු. 3,990 / මාසයකට",
-    "pricing.plan1Btn": "මාස 1 පැකේජය ඇණවුම් කරන්න",
-    "pricing.plan2Title": "මාස 2",
-    "pricing.plan2Badge": "රු. 990 ක් ඉතිරි කරන්න",
-    "pricing.plan2Rate": "රු. 3,495 / මාසයකට",
-    "pricing.plan2Btn": "මාස 2 පැකේජය ඇණවුම් කරන්න",
-    "pricing.plan3Ribbon": "හොඳම වටිනාකම",
-    "pricing.plan3Title": "මාස 3",
-    "pricing.plan3Badge": "රු. 1,980 ක් ඉතිරි කරන්න",
-    "pricing.plan3Rate": "රු. 3,330 / මාසයකට",
-    "pricing.plan3Btn": "මාස 3 පැකේජය ඇණවුම් කරන්න",
-    "pricing.cardSubtitle": "Dedicated EU n8n VPS + PostgreSQL 16 සහ Auto-SSL",
-    "pricing.feat1": "4 vCPU Cores • 8 GB RAM • 100 GB SSD",
-    "pricing.feat2": "සීමාරහිත ජාල දත්ත (In & Out) • Europe (EU)",
-    "pricing.feat3": "Ubuntu + n8n + Docker + Caddy SSL + දෛනික Backups",
-    "pricing.note":
-      "<strong>සම්පූර්ණ n8n සැකසුම:</strong> පෙර-සකසන ලද n8n + Auto-SSL ඇතුළත් වේ. අලුත් කිරීම්ද එම අඩු මිලටම සිදුවේ.",
-    "usecases.eyebrow": "භාවිතා කළ හැකි අවස්ථා",
-    "usecases.title": "වඩාත් සුදුසු වන්නේ",
-    "usecases.card1": "WhatsApp සහ Telegram AI Bots",
-    "usecases.card2": "ඩිජිටල් අලෙවිකරණ සහ Lead Automation (n8n)",
-    "usecases.card3": "AI Agents, Webhooks සහ API Workflows (n8n)",
-    "usecases.card4": "විශ්වවිද්‍යාල අවසන් වසර ව්‍යාපෘති සහ Labs",
-    "how.eyebrow": "සරල ආරම්භය",
-    "how.title": "ක්‍රියාත්මක වන ආකාරය",
-    "how.subtitle":
-      "පැකේජයක් තෝරාගැනීමේ සිට ඔබේම සජීවී HTTPS automation සර්වරය දක්වා පියවර හතරකින්.",
-    "how.step1Title": "පැකේජයක් තෝරන්න",
-    "how.step1Desc":
-      "ඔබේ මාස 1, 2 හෝ 3 පැකේජය තෝරා Order ක්ලික් කර WhatsApp හරහා අපට පණිවිඩයක් එවන්න.",
-    "how.step2Title": "තහවුරු කර LKR වලින් ගෙවන්න",
-    "how.step2Desc":
-      "කෙටි NIC තහවුරු කිරීමක් සම්පූර්ණ කර දේශීය බැංකු හුවමාරු හෝ LankaQR හරහා ගෙවන්න.",
-    "how.step3Title": "වේගවත් සැකසීම",
-    "how.step3Desc":
-      "අපි ඔබේ Dedicated EU සර්වරය, firewall, Auto-SSL සහ n8n stack එක සකසා දෙන්නෙමු.",
-    "how.step4Title": "ගොඩනැගීම අරඹන්න",
-    "how.step4Desc":
-      "ඔබේ සජීවී <code>https://</code> ලිපිනය ලබාගෙන ඔබේම පෞද්ගලික owner ගිණුම සාදාගන්න.",
-    "how.p1Tag": "පැකේජ පෙරදසුන",
-    "how.p1Title": "කාලසීමාව තෝරා ඇණවුම එවන්න",
-    "how.p1Cta": "තෝරාගත් පැකේජය ඇණවුම් කරන්න",
-    "how.p2Tag": "100% දේශීය ශ්‍රී ලාංකික ගෙවීම්",
-    "how.p2Title": "කෙටි NIC පරීක්ෂාව සහ ක්ෂණික LKR ගෙවීම",
-    "how.p2Qr": "LankaQR ස්කෑන්",
-    "how.p2Bank": "දේශීය බැංකු හුවමාරු",
-    "how.p2NicTitle": "NIC තහවුරු කිරීම",
-    "how.p2NicBadge": "තහවුරු කළ ආරක්ෂිත ජාලය",
-    "how.p2QrTitle": "LankaQR (LKR)",
-    "how.p2BankTitle": "ශ්‍රී ලාංකික බැංකු හුවමාරු",
-    "how.p2NoUsd": "USD කාඩ්පත් අවශ්‍ය නැත",
-    "how.p3Tag": "ස්වයංක්‍රීය සර්වර් පද්ධතිය",
-    "how.p3Title": "Dedicated EU Ubuntu + n8n සැකැස්ම",
-    "how.p3Replay": "නැවත බලන්න",
-    "how.p4Tag": "සජීවී n8n වැඩබිම",
-    "how.p4Title": "ඔබේම පෞද්ගලික HTTPS Automation Canvas",
-    "how.p4Idle": "ක්‍රියාත්මක වන අයුරු බැලීමට ක්ලික් කරන්න",
-    "how.p4Running": "Workflow ක්‍රියාත්මක වෙමින් පවතී...",
-    "how.p4Done": "මිලි තත්පර 420 කින් සාර්ථකව නිමවිය",
-    "how.p4Run": "Workflow පරීක්ෂා කරන්න",
-    "how.stepLabel": "පියවර",
-    "how.waPreviewTemplate": "ආයුබෝවන් AXIS EDITION, මම {plan} n8n VPS පැකේජය ({price}) ඇණවුම් කිරීමට කැමතියි.",
-    "faq.eyebrow": "බහුලව අසන ප්‍රශ්න",
-    "faq.title": "නිතර අසන ප්‍රශ්න",
-    "faq.q1": "මිලදී ගැනීමට USD කාඩ්පතක් අවශ්‍යද?",
-    "faq.a1": "නැත, 100% දේශීය LKR බැංකු හුවමාරු හෝ LankaQR හරහා ගෙවිය හැක.",
-    "faq.q2": "මගේම custom domain එකක් සම්බන්ධ කළ හැකිද?",
-    "faq.a2":
-      "ඔව්, නොමිලේ ලැබෙන <code>yourname.axisedition.com</code> subdomain එකක් භාවිතා කිරීමට හෝ තනි DNS A-record එකකින් ඔබේම domain එක සම්බන්ධ කිරීමට හැක.",
-    "faq.q3": "සහය (Support) යටතට අයත් වන්නේ මොනවාද?",
-    "faq.a3":
-      "සර්වරයේ uptime, SSL සහ container සෞඛ්‍යය අප විසින් නඩත්තු කරනු ලැබේ. පෞද්ගලික n8n workflows නිර්මාණය සහ third-party API debugging පාරිභෝගිකයා විසින් සිදු කළ යුතුය.",
-    "faq.q4": "සර්වරය Europe (EU) කලාපයේ පිහිටා ඇත්තේ ඇයි?",
-    "faq.a4":
-      "EU දත්ත මධ්‍යස්ථාන මගින් රුපියලට ඉහළම RAM/CPU වටිනාකමක් ලැබෙන අතර OpenAI, Gemini, Google සහ Meta/WhatsApp වැනි ගෝලීය APIs වෙත වේගවත් සම්බන්ධතාවයක් ලබාදේ.",
-    "faq.q5": "NIC තහවුරු කිරීම අවශ්‍ය ඇයි?",
-    "faq.a5":
-      "අපගේ යටිතල පහසුකම් පිරිසිදුව තබා ගැනීමට සහ අනිසි භාවිතය, spam හෝ නීතිවිරෝධී ක්‍රියා වැළැක්වීමටය.",
-    "faq.q6": "පැකේජ කාලය අවසන් වූ විට කුමක් සිදුවේද?",
-    "faq.a6":
-      "කාලය අවසන් වීමට දින 5කට පෙර අපි WhatsApp මගින් මතක් කිරීමක් එවන්නෙමු. එවිට මාස 1, 2 හෝ 3 සඳහා පහසුවෙන් අලුත් කළ හැක.",
-    "cta.title": "ඔබේ Dedicated n8n සර්වරය ආරම්භ කිරීමට සූදානම්ද?",
-    "cta.subtitle":
-      "PostgreSQL 16 සහ ස්වයංක්‍රීය HTTPS සමඟ පෙර-සකසන ලද ඔබේ Ubuntu පාදක යුරෝපීය n8n VPS එක LKR වලින් ලබාගන්න.",
-    "cta.btn": "WhatsApp හරහා ඇණවුම් කරන්න",
-    "footer.notice":
-      "Dedicated n8n VPS කුලී සහ සැකසුම් සේවාව. DDoS, phishing, spam හෝ නීතිවිරෝධී ක්‍රියා සපුරා තහනම්. NIC තහවුරු කිරීම අවශ්‍ය වේ.",
-    "footer.facebook": "Facebook පිටුව",
-    "footer.whatsapp": "WhatsApp",
-    "footer.euRegion": "Europe (EU) සර්වර්",
-    "footer.copyright": "© 2026 AXIS EDITION. සියලුම හිමිකම් ඇවිරිණි.",
-  },
-};
-
 document.addEventListener("DOMContentLoaded", () => {
   const buildWhatsAppUrl = (message) => {
     const sanitizedNumber = String(CONFIG.whatsappNumber).replace(/[^\d]/g, "");
@@ -361,62 +82,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. Language Switcher (English / Sinhala)
-  const langToggleBtn = document.getElementById("lang-toggle");
-  let currentLang = "en";
-
-  const applyLanguage = (lang) => {
-    currentLang = lang === "si" ? "si" : "en";
-    const dict = TRANSLATIONS[currentLang];
-
-    document.documentElement.setAttribute("lang", currentLang);
-    if (dict.pageTitle) {
-      document.title = dict.pageTitle;
-    }
-
+  // 4. Sync Repeated Shared Labels (index.html as single source of truth)
+  const syncSharedLabels = () => {
+    const seenText = new Map();
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
-      if (key && dict[key]) {
-        el.textContent = dict[key];
+      if (!key) return;
+      if (!seenText.has(key)) {
+        seenText.set(key, el.textContent.replace(/\s+/g, " ").trim());
+      } else {
+        el.textContent = seenText.get(key);
       }
     });
 
+    const seenHtml = new Map();
     document.querySelectorAll("[data-i18n-html]").forEach((el) => {
       const key = el.getAttribute("data-i18n-html");
-      if (key && dict[key]) {
-        el.innerHTML = dict[key];
+      if (!key) return;
+      if (!seenHtml.has(key)) {
+        seenHtml.set(key, el.innerHTML.replace(/\s+/g, " ").trim());
+      } else {
+        el.innerHTML = seenHtml.get(key);
       }
     });
-
-    document.querySelectorAll("[data-lang-label]").forEach((badge) => {
-      badge.classList.toggle("is-active", badge.getAttribute("data-lang-label") === currentLang);
-    });
-
-    if (typeof refreshHowItWorksLabels === "function") {
-      refreshHowItWorksLabels();
-    }
-
-    try {
-      localStorage.setItem("axis_lang", currentLang);
-    } catch {
-      // Ignore storage errors
-    }
   };
-
-  let refreshHowItWorksLabels = null;
-  let savedLang = "en";
-  try {
-    savedLang = localStorage.getItem("axis_lang") || "en";
-  } catch {
-    savedLang = "en";
-  }
-  applyLanguage(savedLang);
-
-  if (langToggleBtn) {
-    langToggleBtn.addEventListener("click", () => {
-      applyLanguage(currentLang === "en" ? "si" : "en");
-    });
-  }
+  syncSharedLabels();
 
   // 5. Mobile Navigation Drawer
   const menuToggle = document.getElementById("menu-toggle");
@@ -506,215 +196,57 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7B. Interactive How It Works Pipeline & Diagrams
-  const initHowItWorksInteractive = () => {
-    const stepButtons = Array.from(document.querySelectorAll("[data-how-step]"));
-    const panels = Array.from(document.querySelectorAll("[data-how-panel]"));
-    const counterEl = document.getElementById("how-stage-counter");
-    const prevBtn = document.getElementById("how-prev-btn");
-    const nextBtn = document.getElementById("how-next-btn");
+  // 7B. Connected 4-Step Pipeline (How It Works)
+  const initHowItWorksPipeline = () => {
+    const pills = document.querySelectorAll("[data-v2-plan]");
+    const orderBtn = document.getElementById("v2-order-btn");
+    const testBtn = document.getElementById("v2-test-btn");
+    const statusEl = document.getElementById("v2-wf-status");
 
-    if (stepButtons.length === 0 || panels.length === 0) return;
+    if (pills.length === 0 && !testBtn) return;
 
-    let activeStep = 1;
-    let previewPlan = "3-Month";
-    let previewPrice = "Rs. 9,990";
-    let payMode = "qr";
-    let provisionTimers = [];
-    let workflowTimers = [];
+    let plan = "3-Month Plan";
+    let price = "Rs. 9,990";
+    let t1;
+    let t2;
 
-    const waPreviewEl = document.getElementById("diagram-wa-preview-text");
-    const orderPreviewBtn = document.getElementById("diagram-order-now");
-    const planPills = document.querySelectorAll("[data-preview-plan]");
-    const payPills = document.querySelectorAll("[data-pay-mode]");
-    const qrGraphic = document.getElementById("diagram-qr-graphic");
-    const bankGraphic = document.getElementById("diagram-bank-graphic");
-    const payTitleEl = document.getElementById("diagram-pay-title");
-    const provisionLines = Array.from(document.querySelectorAll(".provision-line"));
-    const replayProvBtn = document.getElementById("replay-provision-btn");
-    const wfNodes = Array.from(document.querySelectorAll("[data-wf-node]"));
-    const testWfBtn = document.getElementById("test-workflow-btn");
-    const wfStatusEl = document.getElementById("wf-status-text");
-
-    const updateCounter = () => {
-      if (!counterEl) return;
-      const stepLabel = TRANSLATIONS[currentLang]["how.stepLabel"] || "Step";
-      counterEl.textContent = `${stepLabel} 0${activeStep} / 0${stepButtons.length}`;
-    };
-
-    const updateWaPreview = () => {
-      if (!waPreviewEl) return;
-      const tpl =
-        TRANSLATIONS[currentLang]["how.waPreviewTemplate"] ||
-        "Hi AXIS EDITION, I would like to order the {plan} n8n VPS Plan ({price}).";
-      waPreviewEl.textContent = tpl
-        .replace("{plan}", previewPlan)
-        .replace("{price}", previewPrice);
-    };
-
-    const updatePayPreview = () => {
-      if (qrGraphic) qrGraphic.hidden = payMode !== "qr";
-      if (bankGraphic) bankGraphic.hidden = payMode !== "bank";
-      if (payTitleEl) {
-        const key = payMode === "qr" ? "how.p2QrTitle" : "how.p2BankTitle";
-        payTitleEl.textContent = TRANSLATIONS[currentLang][key] || payTitleEl.textContent;
-      }
-    };
-
-    const runProvisionAnimation = () => {
-      provisionTimers.forEach((id) => clearTimeout(id));
-      provisionTimers = [];
-
-      provisionLines.forEach((line) => line.classList.remove("is-done"));
-      provisionLines.forEach((line, index) => {
-        const timerId = setTimeout(() => {
-          line.classList.add("is-done");
-        }, 120 + index * 320);
-        provisionTimers.push(timerId);
-      });
-    };
-
-    const resetWorkflowSimulation = () => {
-      workflowTimers.forEach((id) => clearTimeout(id));
-      workflowTimers = [];
-      wfNodes.forEach((node) => node.classList.remove("is-running"));
-      if (wfStatusEl) {
-        wfStatusEl.textContent = TRANSLATIONS[currentLang]["how.p4Idle"];
-      }
-    };
-
-    const runWorkflowSimulation = () => {
-      resetWorkflowSimulation();
-      if (wfStatusEl) {
-        wfStatusEl.textContent = TRANSLATIONS[currentLang]["how.p4Running"];
-      }
-      wfNodes.forEach((node, index) => {
-        const t = setTimeout(() => {
-          wfNodes.forEach((n) => n.classList.remove("is-running"));
-          node.classList.add("is-running");
-        }, index * 360);
-        workflowTimers.push(t);
-      });
-
-      const doneTimer = setTimeout(() => {
-        wfNodes.forEach((n) => n.classList.remove("is-running"));
-        if (wfStatusEl) {
-          wfStatusEl.textContent = TRANSLATIONS[currentLang]["how.p4Done"];
-        }
-      }, wfNodes.length * 360 + 260);
-      workflowTimers.push(doneTimer);
-    };
-
-    const setActiveStep = (stepNumber) => {
-      activeStep = Math.max(1, Math.min(stepButtons.length, Number(stepNumber) || 1));
-
-      stepButtons.forEach((btn) => {
-        const isMatch = Number(btn.dataset.howStep) === activeStep;
-        btn.classList.toggle("is-active", isMatch);
-        btn.setAttribute("aria-selected", String(isMatch));
-      });
-
-      panels.forEach((panel) => {
-        const isMatch = Number(panel.dataset.howPanel) === activeStep;
-        panel.hidden = !isMatch;
-        panel.classList.toggle("is-active", isMatch);
-      });
-
-      updateCounter();
-
-      if (activeStep === 3) {
-        runProvisionAnimation();
-      }
-      if (activeStep === 4) {
-        resetWorkflowSimulation();
-      }
-    };
-
-    stepButtons.forEach((btn, idx) => {
-      btn.addEventListener("click", () => {
-        setActiveStep(btn.dataset.howStep);
-      });
-
-      btn.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-          event.preventDefault();
-          const next = stepButtons[(idx + 1) % stepButtons.length];
-          next.focus();
-          setActiveStep(next.dataset.howStep);
-        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-          event.preventDefault();
-          const prev = stepButtons[(idx - 1 + stepButtons.length) % stepButtons.length];
-          prev.focus();
-          setActiveStep(prev.dataset.howStep);
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pills.forEach((p) => p.classList.remove("is-selected"));
+        pill.classList.add("is-selected");
+        plan = pill.dataset.v2Plan || "3-Month Plan";
+        price = pill.dataset.v2Price || "Rs. 9,990";
+        if (orderBtn) {
+          orderBtn.textContent = `Order ${plan.replace(" Plan", "")} (${price})`;
         }
       });
     });
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        const prevStep = activeStep <= 1 ? stepButtons.length : activeStep - 1;
-        setActiveStep(prevStep);
+    if (orderBtn) {
+      orderBtn.addEventListener("click", () => {
+        const msg = `Hi AXIS EDITION, I would like to order the ${plan} (${price}) Dedicated EU n8n VPS.`;
+        window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
       });
     }
 
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        const nextStep = activeStep >= stepButtons.length ? 1 : activeStep + 1;
-        setActiveStep(nextStep);
+    if (testBtn && statusEl) {
+      testBtn.addEventListener("click", () => {
+        clearTimeout(t1);
+        clearTimeout(t2);
+        statusEl.classList.remove("is-live");
+        statusEl.textContent = "Webhook triggered -> AI Agent...";
+        t1 = setTimeout(() => {
+          statusEl.textContent = "Sending WhatsApp reply...";
+        }, 420);
+        t2 = setTimeout(() => {
+          statusEl.classList.add("is-live");
+          statusEl.textContent = "Execution complete in 420ms";
+        }, 900);
       });
     }
-
-    planPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        previewPlan = pill.dataset.previewPlan || "3-Month";
-        previewPrice = pill.dataset.previewPrice || "Rs. 9,990";
-        planPills.forEach((p) => p.classList.toggle("is-selected", p === pill));
-        updateWaPreview();
-      });
-    });
-
-    if (orderPreviewBtn) {
-      orderPreviewBtn.addEventListener("click", () => {
-        const message = [
-          "Hi AXIS EDITION, I would like to order a Dedicated n8n Cloud VPS:",
-          `• Plan: ${previewPlan} Plan (${previewPrice})`,
-          `• Stack: ${N8N_STACK_LABEL}`,
-          "• Region: Europe (EU) | Unlimited Network Traffic (In & Out)",
-          "Please share NIC verification and LKR payment details.",
-        ].join("\n");
-        window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-      });
-    }
-
-    payPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        payMode = pill.dataset.payMode === "bank" ? "bank" : "qr";
-        payPills.forEach((p) => p.classList.toggle("is-selected", p === pill));
-        updatePayPreview();
-      });
-    });
-
-    if (replayProvBtn) {
-      replayProvBtn.addEventListener("click", runProvisionAnimation);
-    }
-
-    if (testWfBtn) {
-      testWfBtn.addEventListener("click", runWorkflowSimulation);
-    }
-
-    refreshHowItWorksLabels = () => {
-      updateCounter();
-      updateWaPreview();
-      updatePayPreview();
-      resetWorkflowSimulation();
-    };
-
-    setActiveStep(1);
-    updateWaPreview();
-    updatePayPreview();
   };
 
-  initHowItWorksInteractive();
+  initHowItWorksPipeline();
 
   // 8. FAQ Accordion (smooth expand/collapse)
   const faqTriggers = document.querySelectorAll(".faq-trigger");
