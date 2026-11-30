@@ -218,168 +218,781 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- Hero: cursor glow + window tilt ---------- */
-  const hero = $("#hero");
-  const spot = $("#hero-spot");
-  const win = $("#hero-window");
-  if (hero && finePointer && !reduceMotion) {
-    hero.addEventListener("pointermove", (e) => {
+  /* ---------- Hero: interactive n8n workflow network ---------- */
+  const initHeroNetwork = () => {
+    const hero = $("#hero");
+    const canvas = $("#hero-canvas");
+    if (!hero || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // With "reduce motion" on, keep it running but calmer (like the original site).
+    const motion = reduceMotion ? 0.4 : 1;
+
+    /* --- Icons: brand logos as images, line icons as Path2D --- */
+    const svgImg = (svg) => {
+      const img = new Image();
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      return img;
+    };
+    const n8nSvg = (fill) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 24"><path d="M6 12H24.5M24.5 12C28.5 12 28.5 6 33 6H39.5M24.5 12C28.5 12 28.5 18 33 18" fill="none" stroke="#EA4B71" stroke-width="2.6" stroke-linecap="round"/><g fill="${fill}" stroke="#EA4B71" stroke-width="2.5"><circle cx="6" cy="12" r="3.2"/><circle cx="15.2" cy="12" r="3.2"/><circle cx="24.5" cy="12" r="3.2"/><circle cx="33" cy="6" r="3.2"/><circle cx="40.5" cy="6" r="3.2"/><circle cx="33" cy="18" r="3.2"/></g></svg>`;
+    const fromSymbol = (id) => {
+      const s = document.getElementById(id);
+      if (!s) return null;
+      return svgImg(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${s.getAttribute("viewBox")}">${s.innerHTML}</svg>`
+      );
+    };
+    const IMG = {
+      n8nDark: svgImg(n8nSvg("#1C1C1C")),
+      n8nLight: svgImg(n8nSvg("#FFFFFF")),
+      wa: fromSymbol("i-wa"),
+      pg: fromSymbol("i-pg"),
+      docker: fromSymbol("i-docker"),
+      // Gemini, ChatGPT and Telegram marks (simplified for small sizes)
+      gemini: svgImg(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4796E3"/><stop offset=".55" stop-color="#9168C0"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs><path fill="url(#g)" d="M12 1.5C12 7.3 16.7 12 22.5 12C16.7 12 12 16.7 12 22.5C12 16.7 7.3 12 1.5 12C7.3 12 12 7.3 12 1.5Z"/></svg>`
+      ),
+      openai: svgImg(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#10A37F"/><g fill="none" stroke="#fff" stroke-width="1.35" stroke-linejoin="round">${[0, 60, 120, 180, 240, 300]
+          .map((a) => `<ellipse cx="${(12 + 4.4 * Math.cos((a * Math.PI) / 180)).toFixed(2)}" cy="${(12 + 4.4 * Math.sin((a * Math.PI) / 180)).toFixed(2)}" rx="3.9" ry="1.9" transform="rotate(${a + 30} ${(12 + 4.4 * Math.cos((a * Math.PI) / 180)).toFixed(2)} ${(12 + 4.4 * Math.sin((a * Math.PI) / 180)).toFixed(2)})"/>`)
+          .join("")}</g></svg>`
+      ),
+      telegram: svgImg(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#229ED9"/><path fill="#fff" d="M5.4 11.6l11.2-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.4-.1l-6.5 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z"/></svg>`
+      ),
+    };
+    const ASPECT = { n8n: 24 / 46, docker: 22 / 28 };
+    const LINE = {
+      webhook: [
+        "M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2",
+        "m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06",
+        "m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8",
+      ],
+      ai: ["M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z", "M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"],
+      clock: ["M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z", "M12 6v6l4 2"],
+      mail: ["M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "m22 6-10 7L2 6"],
+      http: [
+        "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z",
+        "M2 12h20",
+        "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z",
+      ],
+      code: ["m16 18 6-6-6-6", "m8 6-6 6 6 6"],
+    };
+    const PATHS = {};
+    Object.keys(LINE).forEach((k) => (PATHS[k] = LINE[k].map((d) => new Path2D(d))));
+
+    const KINDS = {
+      trigger: [
+        { k: "webhook", label: "Webhook" },
+        { k: "clock", label: "Schedule" },
+        { k: "wa", label: "On message" },
+        { k: "telegram", label: "Telegram Trigger" },
+      ],
+      middle: [
+        { k: "n8n", label: "n8n" },
+        { k: "ai", label: "AI Agent" },
+        { k: "n8n", label: "n8n" },
+        { k: "code", label: "Code" },
+        { k: "http", label: "HTTP Request" },
+        { k: "openai", label: "ChatGPT" },
+        { k: "gemini", label: "Gemini" },
+        { k: "n8n", label: "n8n" },
+      ],
+      action: [
+        { k: "wa", label: "WhatsApp" },
+        { k: "pg", label: "Postgres" },
+        { k: "mail", label: "Email" },
+        { k: "docker", label: "Docker" },
+        { k: "telegram", label: "Telegram" },
+      ],
+    };
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+    const palette = () => {
+      const dark = document.documentElement.getAttribute("data-theme") !== "light";
+      return {
+        dark,
+        ink: dark ? "255, 255, 255" : "26, 26, 26",
+        card: dark ? "#1C1C1C" : "#FFFFFF",
+        orange: "230, 126, 34",
+        pink: "234, 75, 113",
+        green: "37, 211, 102",
+      };
+    };
+
+    /* --- State --- */
+    let W = 0;
+    let H = 0;
+    let lastW = 0;
+    let nodes = [];
+    let edges = []; // { from: node, to: node, glow, grow (0→1 when wiring in), alpha (1→0 when unwiring), dying }
+    let packets = []; // { e: edge, t, speed, trail }
+    const ripples = [];
+    const pointer = { x: -9999, y: -9999, active: false };
+    let tick = 0;
+    let raf = null;
+    let visible = true;
+    let compact = false;
+    let density = 1;
+    const zone = { cx: 0, cy: 0, rx: 1, ry: 1 }; // empty area behind the headline
+    let drag = null; // { node, offX, offY, sx, sy, moved, lastWireX, lastWireY }
+
+    // Dragging is only for desktops and laptops: a real mouse and a wide screen
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const canDrag = () => finePointer.matches && W >= 1024;
+
+    const roundRect = (x, y, w, h, r) => {
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+      else ctx.rect(x, y, w, h);
+    };
+
+    const bezier = (e) => {
+      const a = e.from;
+      const b = e.to;
+      const x0 = a.x + a.w / 2;
+      const x3 = b.x - b.w / 2;
+      const off = Math.max(30, (x3 - x0) * 0.5);
+      return [x0, a.y, x0 + off, a.y, x3 - off, b.y, x3, b.y];
+    };
+    const pointOn = (p, t) => {
+      const u = 1 - t;
+      return {
+        x: u * u * u * p[0] + 3 * u * u * t * p[2] + 3 * u * t * t * p[4] + t * t * t * p[6],
+        y: u * u * u * p[1] + 3 * u * u * t * p[3] + 3 * u * t * t * p[5] + t * t * t * p[7],
+      };
+    };
+
+    const inZone = (x, y, pad = 1) => ((x - zone.cx) / (zone.rx * pad)) ** 2 + ((y - zone.cy) / (zone.ry * pad)) ** 2 < 1;
+    // Push a point just outside the headline area, along the line from its centre
+    const outOfZone = (n) => {
+      if (!inZone(n.bx, n.by, 1.05)) return;
+      let dx = (n.bx - zone.cx) / zone.rx;
+      let dy = (n.by - zone.cy) / zone.ry;
+      const len = Math.hypot(dx, dy) || 1;
+      dx /= len;
+      dy /= len;
+      n.bx = zone.cx + dx * zone.rx * 1.12;
+      n.by = zone.cy + dy * zone.ry * 1.12;
+      keepInside(n);
+    };
+    const keepInside = (n) => {
+      n.bx = Math.min(W - n.w / 2 - 12, Math.max(n.w / 2 + 12, n.bx));
+      n.by = Math.min(H - 40, Math.max(96, n.by));
+    };
+
+    const liveOut = (n) => edges.filter((e) => e.from === n && !e.dying);
+    const liveIn = (n) => edges.filter((e) => e.to === n && !e.dying);
+
+    /* --- Build the workflow graph --- */
+    const build = () => {
+      compact = W < 700;
+      drag = null;
+      // Spacing stays roughly constant, so wide screens get a few more nodes, not a crowd
+      const cols = W < 640 ? 4 : Math.max(6, Math.min(9, Math.round(W / 250)));
+      const rows = W < 640 ? 6 : Math.max(4, Math.min(5, Math.round((H - 216) / 190) + 1));
+      density = Math.sqrt((cols * rows) / 28);
+      // Keep the area behind the headline free of nodes
+      zone.cx = W / 2;
+      zone.cy = H * 0.52;
+      zone.rx = compact ? W * 0.36 : Math.min(W * 0.27, 380);
+      zone.ry = compact ? H * 0.34 : Math.min(H * 0.42, 330);
+      const s = compact ? 34 : 46;
+      const padX = compact ? 28 : 72;
+      const top = compact ? 90 : 120;
+      const bottom = compact ? 60 : 96;
+      const stepX = (W - padX * 2) / (cols - 1);
+      const stepY = (H - top - bottom) / (rows - 1 + 0.3); // leave room for the column stagger
+
+      nodes = [];
+      const byCol = [];
+      for (let c = 0; c < cols; c += 1) {
+        byCol[c] = [];
+        const role = c === 0 ? "trigger" : c === cols - 1 ? "action" : "middle";
+        let skipped = false;
+        for (let r = 0; r < rows; r += 1) {
+          // Skip a spot only rarely, and never two neighbours in a column, so no big holes appear
+          if (!skipped && Math.random() < 0.12) {
+            skipped = true;
+            continue;
+          }
+          skipped = false;
+          const bx = padX + c * stepX + (Math.random() - 0.5) * stepX * 0.25;
+          const by = top + r * stepY + (c % 2 ? stepY * 0.28 : 0) + (Math.random() - 0.5) * stepY * 0.2;
+          if (inZone(bx, by)) continue;
+          const kind = pick(KINDS[role]);
+          const isN8n = kind.k === "n8n";
+          const n = {
+            role,
+            kind,
+            isN8n,
+            w: isN8n ? s * 1.55 : s,
+            h: s,
+            bx,
+            by: Math.min(H - bottom, by),
+            x: bx,
+            y: by,
+            phase: Math.random() * Math.PI * 2,
+            drift: 4 + Math.random() * 6,
+            speed: 0.006 + Math.random() * 0.006,
+            pulse: 0,
+            ring: -1,
+            ok: 0,
+            hover: 0,
+            lift: 0,
+          };
+          byCol[c].push(n);
+          nodes.push(n);
+        }
+      }
+
+      // Wire each node to its closest neighbours in the next column. Wires never
+      // jump across the empty space behind the headline, so the left and right
+      // sides become separate, tidy workflows.
+      edges = [];
+      const reach = stepY * 1.7;
+      const wire = (a, b) => edges.push({ from: a, to: b, glow: 0, grow: 1, alpha: 1, dying: false });
+      for (let c = 0; c < cols - 1; c += 1) {
+        byCol[c].forEach((a) => {
+          const next = byCol[c + 1]
+            .map((b) => ({ b, d: Math.abs(b.by - a.by) }))
+            .filter((o) => o.d < reach)
+            .sort((m, n) => m.d - n.d);
+          const links = next.length > 1 && Math.random() < 0.35 ? 2 : 1;
+          next.slice(0, links).forEach((o) => wire(a, o.b));
+        });
+        byCol[c + 1].forEach((b) => {
+          if (edges.some((e) => e.to === b)) return;
+          const from = byCol[c]
+            .map((a) => ({ a, d: Math.abs(a.by - b.by) }))
+            .filter((o) => o.d < reach)
+            .sort((m, n) => m.d - n.d)[0];
+          if (from) wire(from.a, b);
+        });
+      }
+
+      packets = [];
+      for (let i = 0; i < Math.round((compact ? 3 : 6) * density); i += 1) spawnFromTrigger(Math.random() * 0.8);
+    };
+
+    const spawnOn = (edge, t = 0) => {
+      if (!edge || edge.dying || packets.length > 22 * density) return;
+      packets.push({ e: edge, t, speed: (0.008 + Math.random() * 0.006) * motion, trail: [] });
+    };
+
+    // Start runs from nodes where a workflow begins (wires out, none in)
+    function spawnFromTrigger(t = 0) {
+      const starts = nodes.filter((n) => liveOut(n).length && !liveIn(n).length && n !== drag?.node);
+      if (!starts.length) return;
+      const n = pick(starts);
+      n.pulse = 1;
+      spawnOn(pick(liveOut(n)), t);
+    }
+
+    const fireFrom = (n) => {
+      n.pulse = 1;
+      n.ring = 0;
+      liveOut(n).forEach((e) => spawnOn(e));
+    };
+
+    /* --- Live rewiring for a dragged node --- */
+    // A wire is "clean" if it runs left→right and stays clear of the headline area
+    const cleanWire = (a, b) => {
+      // uses target positions (bx/by), so it is correct even while a node is still easing into place
+      if (b.bx - b.w / 2 - (a.bx + a.w / 2) < 40) return false;
+      for (let t = 0.2; t < 0.9; t += 0.2) {
+        if (inZone(a.bx + (b.bx - a.bx) * t, a.by + (b.by - a.by) * t, 0.92)) return false;
+      }
+      return true;
+    };
+
+    const rewire = (n) => {
+      const reach = Math.max(260, W * 0.17);
+      const near = (cands) =>
+        cands
+          .map((m) => ({ m, d: Math.hypot(m.bx - n.bx, m.by - n.by) }))
+          .filter((o) => o.d < reach)
+          .sort((p, q) => p.d - q.d);
+
+      const want = [];
+      if (n.role !== "trigger") {
+        near(nodes.filter((m) => m !== n && m.role !== "action" && cleanWire(m, n)))
+          .slice(0, 2)
+          .forEach((o, i) => (i === 0 || o.d < reach * 0.7) && want.push([o.m, n]));
+      }
+      if (n.role !== "action") {
+        near(nodes.filter((m) => m !== n && m.role !== "trigger" && cleanWire(n, m)))
+          .slice(0, 2)
+          .forEach((o, i) => (i === 0 || o.d < reach * 0.7) && want.push([n, o.m]));
+      }
+
+      // disconnect wires that are no longer wanted…
+      edges.forEach((e) => {
+        if (e.dying || (e.from !== n && e.to !== n)) return;
+        if (!want.some(([a, b]) => a === e.from && b === e.to)) {
+          e.dying = true;
+          packets = packets.filter((p) => p.e !== e);
+        }
+      });
+      // …and grow new ones in
+      want.forEach(([a, b]) => {
+        if (edges.some((e) => !e.dying && e.from === a && e.to === b)) return;
+        edges.push({ from: a, to: b, glow: 1, grow: 0, alpha: 1, dying: false });
+        a.pulse = Math.max(a.pulse, 0.7);
+        b.pulse = Math.max(b.pulse, 0.7);
+      });
+    };
+
+    /* --- Update --- */
+    const MIN_GAP = 96; // safe distance between node centres
+
+    const update = () => {
+      tick += 1;
+
+      // keep a safe distance: overlapping nodes ease apart (the dragged one stays put)
+      for (let i = 0; i < nodes.length; i += 1) {
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const a = nodes[i];
+          const b = nodes[j];
+          const dx = b.bx - a.bx;
+          const dy = b.by - a.by;
+          const gap = MIN_GAP + (a.w + b.w - 2 * a.h) / 2;
+          const d = Math.hypot(dx, dy) || 0.01;
+          if (d >= gap) continue;
+          const push = (gap - d) * 0.18;
+          const ux = dx / d;
+          const uy = dy / d;
+          const aFixed = drag && drag.node === a;
+          const bFixed = drag && drag.node === b;
+          if (!aFixed) {
+            a.bx -= ux * push * (bFixed ? 2 : 1);
+            a.by -= uy * push * (bFixed ? 2 : 1);
+            keepInside(a);
+            outOfZone(a);
+          }
+          if (!bFixed) {
+            b.bx += ux * push * (aFixed ? 2 : 1);
+            b.by += uy * push * (aFixed ? 2 : 1);
+            keepInside(b);
+            outOfZone(b);
+          }
+        }
+      }
+
+      nodes.forEach((n) => {
+        const dragged = drag && drag.node === n;
+        let tx = n.bx + (dragged ? 0 : Math.sin(tick * n.speed * motion + n.phase) * n.drift);
+        let ty = n.by + (dragged ? 0 : Math.cos(tick * n.speed * 0.8 * motion + n.phase) * n.drift);
+        n.hover = Math.max(0, n.hover - 0.04);
+        if (pointer.active && !drag) {
+          const dx = pointer.x - tx;
+          const dy = pointer.y - ty;
+          const d = Math.hypot(dx, dy);
+          const R = compact ? 130 : 190;
+          if (d < R) {
+            const f = 1 - d / R;
+            tx += dx * f * 0.1;
+            ty += dy * f * 0.1;
+            n.hover = Math.max(n.hover, f);
+          }
+        }
+        if (dragged) n.hover = 1;
+        const ease = dragged ? 0.5 : 0.12;
+        n.x += (tx - n.x) * ease;
+        n.y += (ty - n.y) * ease;
+        n.lift += ((dragged ? 1 : 0) - n.lift) * 0.2;
+        n.pulse = Math.max(0, n.pulse - 0.02);
+        n.ok = Math.max(0, n.ok - 0.008);
+        if (n.ring >= 0) {
+          n.ring += 0.03;
+          if (n.ring > 1) n.ring = -1;
+        }
+      });
+
+      for (let i = edges.length - 1; i >= 0; i -= 1) {
+        const e = edges[i];
+        e.glow = Math.max(0, e.glow - 0.015);
+        if (e.grow < 1) e.grow = Math.min(1, e.grow + 0.06);
+        if (e.dying) {
+          e.alpha -= 0.06;
+          if (e.alpha <= 0) edges.splice(i, 1);
+        }
+      }
+
+      for (let i = packets.length - 1; i >= 0; i -= 1) {
+        const p = packets[i];
+        const e = p.e;
+        if (!e || e.dying || !edges.includes(e)) {
+          packets.splice(i, 1);
+          continue;
+        }
+        e.glow = Math.max(e.glow, 0.9);
+        const pos = pointOn(bezier(e), p.t);
+        p.trail.push(pos);
+        if (p.trail.length > 10) p.trail.shift();
+        p.t += p.speed;
+        if (p.t >= 1) {
+          packets.splice(i, 1);
+          const dest = e.to;
+          dest.pulse = 1;
+          dest.ring = 0;
+          dest.ok = 1;
+          const out = liveOut(dest);
+          if (out.length) {
+            spawnOn(pick(out));
+            if (Math.random() < 0.25) spawnOn(pick(out));
+          }
+        }
+      }
+
+      if (tick % Math.max(20, Math.round(70 / motion / density)) === 0 || packets.length < 2) spawnFromTrigger();
+
+      for (let i = ripples.length - 1; i >= 0; i -= 1) {
+        const r = ripples[i];
+        r.r += 6 * motion;
+        r.a *= 0.93;
+        if (r.a < 0.02) ripples.splice(i, 1);
+      }
+    };
+
+    /* --- Draw --- */
+    const drawIcon = (n, P) => {
+      const size = n.h * 0.5;
+      const img = n.kind.k === "n8n" ? (P.dark ? IMG.n8nDark : IMG.n8nLight) : IMG[n.kind.k];
+      if (img) {
+        if (!img.complete || !img.naturalWidth) return;
+        const iw = n.kind.k === "n8n" ? n.w * 0.68 : size;
+        const ih = iw * (ASPECT[n.kind.k] || 1);
+        ctx.drawImage(img, n.x - iw / 2, n.y - ih / 2, iw, ih);
+        return;
+      }
+      const paths = PATHS[n.kind.k];
+      if (!paths) return;
+      ctx.save();
+      ctx.translate(n.x - size / 2, n.y - size / 2);
+      ctx.scale(size / 24, size / 24);
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = n.kind.k === "ai" ? `rgb(${P.orange})` : `rgba(${P.ink}, 0.8)`;
+      paths.forEach((p) => ctx.stroke(p));
+      ctx.restore();
+    };
+
+    const draw = () => {
+      const P = palette();
+      ctx.clearRect(0, 0, W, H);
+      const cx = W / 2;
+      const cy = H * 0.52;
+
+      // visibility falls off toward the text in the middle
+      const fade = (x, y) => {
+        // dim zone sized to the text block, not the whole screen width
+        const d = ((x - cx) / Math.min(W * 0.34, 430)) ** 2 + ((y - cy) / Math.min(H * 0.38, 290)) ** 2;
+        return Math.max(0.18, Math.min(1, (d - 0.35) * 1.1));
+      };
+
+      // wires (new ones grow in from the source, removed ones fade out)
+      edges.forEach((e) => {
+        const p = bezier(e);
+        const f = fade((e.from.x + e.to.x) / 2, (e.from.y + e.to.y) / 2) * Math.max(0, e.alpha);
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1]);
+        if (e.grow >= 1) {
+          ctx.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]);
+        } else {
+          for (let k = 1; k <= 24; k += 1) {
+            const q = pointOn(p, (k / 24) * e.grow);
+            ctx.lineTo(q.x, q.y);
+          }
+        }
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(${P.ink}, ${0.16 * f})`;
+        ctx.stroke();
+        if (e.glow > 0.02) {
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = `rgba(${P.orange}, ${e.glow * 0.55 * f})`;
+          ctx.stroke();
+        }
+      });
+
+      // packets with trails
+      packets.forEach((pk) => {
+        const tr = pk.trail;
+        if (tr.length < 2) return;
+        const head = tr[tr.length - 1];
+        const f = fade(head.x, head.y);
+        for (let i = 1; i < tr.length; i += 1) {
+          ctx.beginPath();
+          ctx.moveTo(tr[i - 1].x, tr[i - 1].y);
+          ctx.lineTo(tr[i].x, tr[i].y);
+          ctx.lineWidth = 3 * (i / tr.length);
+          ctx.strokeStyle = `rgba(${P.orange}, ${(i / tr.length) * 0.7 * f})`;
+          ctx.stroke();
+        }
+        ctx.save();
+        ctx.shadowColor = `rgba(${P.orange}, 0.9)`;
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 200, 150, ${f})`;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // cursor links (not while dragging, to keep it tidy)
+      if (pointer.active && !drag) {
+        ctx.save();
+        ctx.setLineDash([4, 5]);
+        nodes.forEach((n) => {
+          if (n.hover < 0.05) return;
+          ctx.beginPath();
+          ctx.moveTo(pointer.x, pointer.y);
+          ctx.lineTo(n.x, n.y);
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(${P.orange}, ${n.hover * 0.45})`;
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // nodes (the dragged one is drawn last, on top)
+      ctx.font = `600 ${compact ? 9 : 10.5}px "Plus Jakarta Sans", system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      const order = drag ? [...nodes.filter((n) => n !== drag.node), drag.node] : nodes;
+      order.forEach((n) => {
+        const f = Math.max(fade(n.x, n.y), n.hover * 0.9, n.lift);
+        const act = Math.max(n.pulse, n.hover);
+        const sc = 1 + n.lift * 0.08;
+        const w = n.w * sc;
+        const h = n.h * sc;
+        const x = n.x - w / 2;
+        const y = n.y - h / 2;
+        const r = n.role === "trigger" ? [h / 2, 9, 9, h / 2] : 9;
+
+        ctx.save();
+        ctx.globalAlpha = f;
+
+        // execution ring
+        if (n.ring >= 0) {
+          roundRect(x - n.ring * 10, y - n.ring * 10, w + n.ring * 20, h + n.ring * 20, 12 + n.ring * 6);
+          ctx.strokeStyle = `rgba(${n.isN8n ? P.pink : P.orange}, ${(1 - n.ring) * 0.6})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        if (act > 0.2 || n.lift > 0.05) {
+          ctx.shadowColor = n.lift > 0.05 ? `rgba(0, 0, 0, ${0.45 * n.lift})` : `rgba(${n.isN8n ? P.pink : P.orange}, ${act * 0.7})`;
+          ctx.shadowBlur = n.lift > 0.05 ? 26 * n.lift : 18 * act;
+          ctx.shadowOffsetY = 10 * n.lift;
+        }
+        roundRect(x, y, w, h, r);
+        ctx.fillStyle = P.card;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        if (n.isN8n) {
+          ctx.fillStyle = `rgba(${P.pink}, 0.08)`;
+          ctx.fill();
+        }
+        ctx.lineWidth = act > 0.2 ? 1.6 : 1.2;
+        ctx.strokeStyle =
+          act > 0.2
+            ? `rgba(${n.isN8n ? P.pink : P.orange}, ${0.5 + act * 0.5})`
+            : n.isN8n
+              ? `rgba(${P.pink}, 0.45)`
+              : `rgba(${P.ink}, 0.2)`;
+        ctx.stroke();
+
+        drawIcon(n, P);
+
+        // ports
+        ctx.fillStyle = `rgba(${P.ink}, 0.35)`;
+        if (n.role !== "trigger") {
+          ctx.beginPath();
+          ctx.arc(x, n.y, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (n.role !== "action") {
+          ctx.beginPath();
+          ctx.arc(x + w, n.y, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // success check, like n8n after a node runs
+        if (n.ok > 0.05) {
+          ctx.beginPath();
+          ctx.arc(x + w - 1, y + 1, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${P.green}, ${Math.min(1, n.ok * 1.5)})`;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(x + w - 4, y + 1.2);
+          ctx.lineTo(x + w - 1.8, y + 3.4);
+          ctx.lineTo(x + w + 2, y - 1.6);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(1, n.ok * 1.5)})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        // label underneath, like the n8n canvas
+        if (!compact) {
+          ctx.fillStyle = `rgba(${P.ink}, ${0.42 + n.hover * 0.4})`;
+          const half = ctx.measureText(n.kind.label).width / 2 + 4; // keep labels on screen
+          ctx.fillText(n.kind.label, Math.min(W - half, Math.max(half, n.x)), y + h + 15);
+        }
+        ctx.restore();
+      });
+
+      // click ripples
+      ripples.forEach((rp) => {
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${P.orange}, ${rp.a})`;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      });
+    };
+
+    /* --- Loop & sizing --- */
+    const frame = () => {
+      raf = null;
+      if (!visible || document.hidden) return;
+      update();
+      draw();
+      raf = requestAnimationFrame(frame);
+    };
+    const start = () => {
+      if (raf === null && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    };
+
+    const hint = $(".hero__hint");
+    const updateHint = () => {
+      if (!hint) return;
+      hint.lastChild.textContent = canDrag()
+        ? "Drag the nodes to rewire the workflow — click to run it"
+        : "Move your cursor over the workflow — click to run it";
+    };
+
+    const resize = () => {
       const r = hero.getBoundingClientRect();
-      spot?.style.setProperty("--sx", `${e.clientX - r.left}px`);
-      spot?.style.setProperty("--sy", `${e.clientY - r.top}px`);
-      if (win) {
-        const wr = win.getBoundingClientRect();
-        const nx = (e.clientX - (wr.left + wr.width / 2)) / r.width;
-        const ny = (e.clientY - (wr.top + wr.height / 2)) / r.height;
-        win.style.setProperty("--ry", `${(nx * 8).toFixed(2)}deg`);
-        win.style.setProperty("--rx", `${(-ny * 6).toFixed(2)}deg`);
+      W = Math.max(1, Math.floor(r.width));
+      H = Math.max(1, Math.floor(r.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!lastW || Math.abs(W - lastW) > 60) {
+        lastW = W;
+        build();
       }
+      updateHint();
+      if (raf === null) draw();
+    };
+
+    /* --- Interaction --- */
+    const local = (e) => {
+      const r = hero.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    const hitNode = (x, y) => {
+      for (let i = nodes.length - 1; i >= 0; i -= 1) {
+        const n = nodes[i];
+        if (Math.abs(x - n.x) <= n.w / 2 + 6 && Math.abs(y - n.y) <= n.h / 2 + 6) return n;
+      }
+      return null;
+    };
+    const overUi = (e) => e.target.closest && e.target.closest("a, button, h1, p, ul, .n8n-badge");
+
+    hero.addEventListener("pointermove", (e) => {
+      const p = local(e);
+      pointer.x = p.x;
+      pointer.y = p.y;
+      pointer.active = e.pointerType === "mouse" || e.pointerType === "pen";
+
+      if (drag) {
+        const n = drag.node;
+        if (!drag.moved && Math.hypot(p.x - drag.sx, p.y - drag.sy) > 4) drag.moved = true;
+        n.bx = p.x - drag.offX;
+        n.by = p.y - drag.offY;
+        keepInside(n);
+        // rewire as the node travels (not on every pixel, to keep it calm)
+        if (Math.hypot(n.bx - drag.lastWireX, n.by - drag.lastWireY) > 14) {
+          drag.lastWireX = n.bx;
+          drag.lastWireY = n.by;
+          rewire(n);
+        }
+        return;
+      }
+
+      if (canDrag()) hero.style.cursor = !overUi(e) && hitNode(p.x, p.y) ? "grab" : "";
     });
+
     hero.addEventListener("pointerleave", () => {
-      win?.style.setProperty("--rx", "0deg");
-      win?.style.setProperty("--ry", "0deg");
-      spot?.style.setProperty("--sx", "-999px");
+      pointer.active = false;
+      if (!drag) hero.style.cursor = "";
     });
-  }
 
-  /* ---------- Hero: live workflow execution ---------- */
-  const nodes = $$(".node");
-  const wires = ["#w1", "#w2", "#w3"].map((s) => $(s));
-  const motions = ["#m1", "#m2", "#m3"].map((s) => $(s));
-  const packets = motions.map((m) => m?.parentElement);
-  const exec = $("#exec-status");
-  const execText = $("#exec-text");
-  const smil = motions[0] && typeof motions[0].beginElement === "function";
-  let heroVisible = true;
+    hero.addEventListener("pointerdown", (e) => {
+      if (overUi(e)) return;
+      const p = local(e);
 
-  const setExec = (state, text) => {
-    if (!exec) return;
-    exec.classList.toggle("is-running", state === "run");
-    exec.classList.toggle("is-ok", state === "ok");
-    execText.textContent = text;
-  };
-  const fire = (i) => {
-    wires[i]?.classList.add("is-hot");
-    if (smil && packets[i]) {
-      packets[i].classList.add("is-on");
-      motions[i].beginElement();
-    }
-  };
-  const resetFlow = () => {
-    nodes.forEach((n) => n.classList.remove("is-active", "is-done"));
-    wires.forEach((w) => w?.classList.remove("is-hot"));
-    packets.forEach((p) => p?.classList.remove("is-on"));
-  };
-
-  const runFlow = async () => {
-    if (!nodes.length) return;
-    if (reduceMotion) {
-      nodes.forEach((n) => n.classList.add("is-done"));
-      setExec("ok", "Execution succeeded · 4 nodes");
-      return;
-    }
-    for (;;) {
-      if (!heroVisible || document.hidden) {
-        await wait(500);
-        continue;
+      const n = canDrag() && e.button === 0 ? hitNode(p.x, p.y) : null;
+      if (n) {
+        e.preventDefault();
+        drag = { node: n, offX: p.x - n.bx, offY: p.y - n.by, sx: p.x, sy: p.y, moved: false, lastWireX: n.bx, lastWireY: n.by };
+        hero.setPointerCapture?.(e.pointerId);
+        hero.style.cursor = "grabbing";
+        document.body.style.userSelect = "none";
+        n.pulse = 1;
+        start();
+        return;
       }
-      resetFlow();
-      setExec("run", "Webhook received…");
-      nodes[0].classList.add("is-active");
-      await wait(600);
-      fire(0);
-      await wait(700);
-      nodes[0].classList.replace("is-active", "is-done");
-      nodes[1].classList.add("is-active");
-      setExec("run", "AI Agent thinking…");
-      await wait(1100);
-      fire(1);
-      fire(2);
-      await wait(700);
-      nodes[1].classList.replace("is-active", "is-done");
-      nodes[2].classList.add("is-active");
-      nodes[3].classList.add("is-active");
-      setExec("run", "Sending reply & saving lead…");
-      await wait(800);
-      nodes[2].classList.replace("is-active", "is-done");
-      nodes[3].classList.replace("is-active", "is-done");
-      setExec("ok", `Execution succeeded · ${(0.9 + Math.random() * 0.8).toFixed(2)}s`);
-      await wait(2800);
-    }
-  };
 
-  if (hero && "IntersectionObserver" in window) {
-    new IntersectionObserver((e) => (heroVisible = e[0].isIntersecting), { threshold: 0.1 }).observe(hero);
-  }
-  runFlow();
-
-  /* ---------- Hero: tiny background animations ---------- */
-  const fx = $("#hero-fx");
-  if (fx && hero && !reduceMotion) {
-    const GRID = 56; // matches .hero__grid background-size
-    const rand = (min, max) => min + Math.random() * (max - min);
-    const small = window.innerWidth < 640;
-
-    // 1. Twinkling points on grid intersections
-    const placeDots = () => {
-      $$(".fx-dot", fx).forEach((d) => d.remove());
-      const cols = Math.floor(fx.clientWidth / GRID);
-      const rows = Math.floor(fx.clientHeight / GRID);
-      const count = small ? 10 : 22;
-      for (let i = 0; i < count; i += 1) {
-        const d = document.createElement("span");
-        d.className = "fx-dot";
-        d.style.left = `${Math.round(rand(1, cols)) * GRID}px`;
-        d.style.top = `${Math.round(rand(1, rows)) * GRID}px`;
-        d.style.setProperty("--t", `${rand(3, 6).toFixed(2)}s`);
-        d.style.setProperty("--delay", `${rand(0, 6).toFixed(2)}s`);
-        fx.appendChild(d);
-      }
-    };
-
-    // 3. Specks drifting upward (created once, loop forever in CSS)
-    const motes = small ? 10 : 22;
-    for (let i = 0; i < motes; i += 1) {
-      const m = document.createElement("span");
-      m.className = `fx-mote${Math.random() < 0.35 ? " is-orange" : ""}`;
-      m.style.left = `${rand(0, 100).toFixed(2)}%`;
-      m.style.setProperty("--s", `${rand(1.5, 3.5).toFixed(1)}px`);
-      m.style.setProperty("--dur", `${rand(10, 20).toFixed(1)}s`);
-      m.style.setProperty("--delay", `${(-rand(0, 20)).toFixed(1)}s`);
-      m.style.setProperty("--drift", `${rand(-40, 40).toFixed(0)}px`);
-      m.style.setProperty("--rise", `${rand(300, 640).toFixed(0)}px`);
-      m.style.setProperty("--o", rand(0.2, 0.55).toFixed(2));
-      fx.appendChild(m);
-    }
-
-    // 2. Data streaks along grid lines, spawned every couple of seconds
-    const spawnComet = () => {
-      if (!heroVisible || document.hidden) return;
-      const vertical = Math.random() < 0.4;
-      const span = vertical ? fx.clientHeight : fx.clientWidth;
-      const lines = Math.floor((vertical ? fx.clientWidth : fx.clientHeight) / GRID);
-      if (lines < 1) return;
-      const c = document.createElement("span");
-      c.className = `fx-comet${vertical ? " fx-comet--v" : ""}`;
-      c.style.setProperty("--pos", `${Math.round(rand(1, lines)) * GRID}px`);
-      c.style.setProperty("--dist", `${span + 140}px`);
-      c.style.setProperty("--dur", `${(span / rand(260, 420)).toFixed(2)}s`);
-      c.addEventListener("animationend", () => c.remove());
-      fx.appendChild(c);
-    };
-
-    placeDots();
-    setTimeout(spawnComet, 600);
-    setInterval(spawnComet, small ? 2600 : 1600);
-
-    let fxWidth = fx.clientWidth;
-    window.addEventListener("resize", () => {
-      if (Math.abs(fx.clientWidth - fxWidth) > 80) {
-        fxWidth = fx.clientWidth;
-        placeDots();
-      }
+      ripples.push({ x: p.x, y: p.y, r: 8, a: 0.6 });
+      nodes
+        .map((m) => ({ m, d: Math.hypot(m.x - p.x, m.y - p.y) }))
+        .filter((o) => o.d < 240)
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 6)
+        .forEach((o) => fireFrom(o.m));
+      start();
     });
-  }
+
+    const endDrag = (e) => {
+      if (!drag) return;
+      const n = drag.node;
+      const moved = drag.moved;
+      drag = null;
+      hero.releasePointerCapture?.(e.pointerId);
+      hero.style.cursor = "grab";
+      document.body.style.userSelect = "";
+      if (moved) {
+        outOfZone(n); // never leave a node on top of the headline
+        rewire(n);
+      }
+      fireFrom(n); // a plain click on a node runs it
+    };
+    hero.addEventListener("pointerup", endDrag);
+    hero.addEventListener("pointercancel", endDrag);
+
+    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(hero);
+    else window.addEventListener("resize", resize);
+    finePointer.addEventListener?.("change", updateHint);
+
+    document.addEventListener("visibilitychange", start);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((en) => {
+        visible = en[0].isIntersecting;
+        start();
+      }).observe(hero);
+    }
+
+    resize();
+    start();
+  };
+  initHeroNetwork();
 
   /* ---------- Colombo clock ---------- */
   const clocks = $$("[data-colombo-time]");

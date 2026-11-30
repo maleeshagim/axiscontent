@@ -156,123 +156,57 @@
     <!-- ===================== Hero ===================== -->
     <section class="hero" id="hero">
       <div class="hero__bg" aria-hidden="true">
-        <div class="hero__grid"></div>
-        <div class="hero__fx" id="hero-fx"></div>
+        <canvas class="hero__canvas" id="hero-canvas"></canvas>
         <div class="hero__glow hero__glow--1"></div>
         <div class="hero__glow hero__glow--2"></div>
-        <div class="hero__spot" id="hero-spot"></div>
+        <div class="hero__veil"></div>
       </div>
 
       <div class="container hero__inner">
-        <div class="hero__copy">
-          <a href="#how" class="pill reveal">
-            <span class="pill__dot" aria-hidden="true"></span>
-            <span>n8n Cloud VPS</span>
-            <span class="pill__route">
-              <svg class="flag flag--lk" aria-hidden="true"><use href="#i-lk" /></svg>
-              <span aria-hidden="true">→</span>
-              <svg class="flag" aria-hidden="true"><use href="#i-eu" /></svg>
-            </span>
+        <a href="#how" class="n8n-badge reveal">
+          <span class="n8n-badge__logo">
+            <svg viewBox="0 0 46 24" aria-hidden="true"><use href="#i-n8n" /></svg>
+            <b>n8n</b>
+          </span>
+          <span class="n8n-badge__text">Cloud VPS</span>
+          <span class="pill__route">
+            <svg class="flag flag--lk" aria-hidden="true"><use href="#i-lk" /></svg>
+            <span aria-hidden="true">→</span>
+            <svg class="flag" aria-hidden="true"><use href="#i-eu" /></svg>
+          </span>
+        </a>
+
+        <h1 class="hero__title reveal">
+          Your own n8n server,<br />
+          <span class="gradient-text">ready to automate.</span>
+        </h1>
+
+        <p class="hero__lead reveal">
+          A dedicated Europe (EU) Cloud VPS with n8n, PostgreSQL&nbsp;16 and auto-SSL already set up.
+          Pay in LKR by bank transfer — no USD card, no Linux setup.
+        </p>
+
+        <div class="hero__ctas reveal">
+          <a href="#pricing" class="btn btn--primary btn--lg">
+            View packages
+            <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
           </a>
-
-          <h1 class="hero__title reveal">
-            Your own n8n server,
-            <span class="gradient-text">ready to automate.</span>
-          </h1>
-
-          <p class="hero__lead reveal">
-            A dedicated Europe (EU) Cloud VPS with n8n, PostgreSQL&nbsp;16 and auto-SSL already set up.
-            Pay in LKR by bank transfer — no USD card, no Linux setup.
-          </p>
-
-          <div class="hero__ctas reveal">
-            <a href="#pricing" class="btn btn--primary btn--lg">
-              View packages
-              <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
-            </a>
-            <a href="#pricing" class="btn btn--ghost btn--lg" data-wa="Hi AXIS EDITION, I have a question about your dedicated n8n servers.">
-              <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
-              Ask on WhatsApp
-            </a>
-          </div>
-
-          <ul class="hero__stats reveal" aria-label="Server specifications">
-            <li><strong><span data-count="4">4</span></strong><span>vCPU cores</span></li>
-            <li><strong><span data-count="8">8</span> GB</strong><span>RAM</span></li>
-            <li><strong><span data-count="100">100</span> GB</strong><span>SSD storage</span></li>
-            <li><strong>∞</strong><span>Network traffic</span></li>
-          </ul>
+          <a href="#pricing" class="btn btn--ghost btn--lg" data-wa="Hi AXIS EDITION, I have a question about your dedicated n8n servers.">
+            <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
+            Ask on WhatsApp
+          </a>
         </div>
 
-        <!-- Live workflow mock -->
-        <div class="hero__visual reveal" aria-hidden="true">
-          <div class="window tilt" id="hero-window">
-            <div class="window__bar">
-              <span class="window__dots"><i></i><i></i><i></i></span>
-              <span class="window__url">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-                yourname.axisedition.com
-              </span>
-              <span class="window__badge">Active</span>
-            </div>
+        <ul class="hero__stats reveal" aria-label="Server specifications">
+          <li><strong><span data-count="4">4</span></strong><span>vCPU cores</span></li>
+          <li><strong><span data-count="8">8</span> GB</strong><span>RAM</span></li>
+          <li><strong><span data-count="100">100</span> GB</strong><span>SSD storage</span></li>
+          <li><strong>∞</strong><span>Network traffic</span></li>
+        </ul>
 
-            <div class="flow" id="flow">
-              <svg class="flow__wires" viewBox="0 0 520 300" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="wire-grad" x1="0" x2="1">
-                    <stop offset="0" stop-color="#E67E22" stop-opacity="0.15" />
-                    <stop offset="0.5" stop-color="#E67E22" stop-opacity="0.9" />
-                    <stop offset="1" stop-color="#E67E22" stop-opacity="0.15" />
-                  </linearGradient>
-                </defs>
-                <path id="w1" class="wire" d="M88 150 C 160 150, 190 150, 260 150" />
-                <path id="w2" class="wire" d="M260 150 C 335 150, 355 80, 432 80" />
-                <path id="w3" class="wire" d="M260 150 C 335 150, 355 220, 432 220" />
-                <circle class="packet" r="4.5"><animateMotion id="m1" dur="0.7s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"><mpath href="#w1" /></animateMotion></circle>
-                <circle class="packet" r="4.5"><animateMotion id="m2" dur="0.7s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"><mpath href="#w2" /></animateMotion></circle>
-                <circle class="packet" r="4.5"><animateMotion id="m3" dur="0.7s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"><mpath href="#w3" /></animateMotion></circle>
-              </svg>
-
-              <div class="node" data-node="0" style="--x: 17%; --y: 50%">
-                <span class="node__icon node__icon--hook">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2" /><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06" /><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8" /></svg>
-                </span>
-                <span class="node__text"><b>Webhook</b><small>On new message</small></span>
-              </div>
-
-              <div class="node node--ai" data-node="1" style="--x: 50%; --y: 50%">
-                <span class="node__icon node__icon--ai">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z" /><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" /></svg>
-                </span>
-                <span class="node__text"><b>AI Agent</b><small>Claude · GPT · Gemini</small></span>
-              </div>
-
-              <div class="node" data-node="2" style="--x: 83%; --y: 26.67%">
-                <span class="node__icon node__icon--wa"><svg><use href="#i-wa" /></svg></span>
-                <span class="node__text"><b>Send reply</b><small>WhatsApp</small></span>
-              </div>
-
-              <div class="node" data-node="3" style="--x: 83%; --y: 73.33%">
-                <span class="node__icon node__icon--pg"><svg><use href="#i-pg" /></svg></span>
-                <span class="node__text"><b>Save lead</b><small>PostgreSQL 16</small></span>
-              </div>
-            </div>
-
-            <div class="window__foot">
-              <span class="exec" id="exec-status"><i class="exec__dot"></i><span id="exec-text">Waiting for trigger…</span></span>
-              <span class="window__tz">TZ Asia/Colombo · <span data-colombo-time>--:--</span></span>
-            </div>
-          </div>
-
-          <div class="float-card float-card--ssl">
-            <svg class="ico" aria-hidden="true"><use href="#i-ssl" /></svg>
-            <span><b>SSL active</b><small>Let's Encrypt</small></span>
-          </div>
-          <div class="float-card float-card--backup">
-            <span class="float-card__ring"></span>
-            <span><b>Backup OK</b><small>7-day rolling</small></span>
-          </div>
-        </div>
+        <p class="hero__hint reveal" aria-hidden="true">
+          <span class="hero__hint-dot"></span>Move your cursor over the workflow — click to run it
+        </p>
       </div>
     </section>
 
