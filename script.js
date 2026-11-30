@@ -313,6 +313,74 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   runFlow();
 
+  /* ---------- Hero: tiny background animations ---------- */
+  const fx = $("#hero-fx");
+  if (fx && hero && !reduceMotion) {
+    const GRID = 56; // matches .hero__grid background-size
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const small = window.innerWidth < 640;
+
+    // 1. Twinkling points on grid intersections
+    const placeDots = () => {
+      $$(".fx-dot", fx).forEach((d) => d.remove());
+      const cols = Math.floor(fx.clientWidth / GRID);
+      const rows = Math.floor(fx.clientHeight / GRID);
+      const count = small ? 10 : 22;
+      for (let i = 0; i < count; i += 1) {
+        const d = document.createElement("span");
+        d.className = "fx-dot";
+        d.style.left = `${Math.round(rand(1, cols)) * GRID}px`;
+        d.style.top = `${Math.round(rand(1, rows)) * GRID}px`;
+        d.style.setProperty("--t", `${rand(3, 6).toFixed(2)}s`);
+        d.style.setProperty("--delay", `${rand(0, 6).toFixed(2)}s`);
+        fx.appendChild(d);
+      }
+    };
+
+    // 3. Specks drifting upward (created once, loop forever in CSS)
+    const motes = small ? 10 : 22;
+    for (let i = 0; i < motes; i += 1) {
+      const m = document.createElement("span");
+      m.className = `fx-mote${Math.random() < 0.35 ? " is-orange" : ""}`;
+      m.style.left = `${rand(0, 100).toFixed(2)}%`;
+      m.style.setProperty("--s", `${rand(1.5, 3.5).toFixed(1)}px`);
+      m.style.setProperty("--dur", `${rand(10, 20).toFixed(1)}s`);
+      m.style.setProperty("--delay", `${(-rand(0, 20)).toFixed(1)}s`);
+      m.style.setProperty("--drift", `${rand(-40, 40).toFixed(0)}px`);
+      m.style.setProperty("--rise", `${rand(300, 640).toFixed(0)}px`);
+      m.style.setProperty("--o", rand(0.2, 0.55).toFixed(2));
+      fx.appendChild(m);
+    }
+
+    // 2. Data streaks along grid lines, spawned every couple of seconds
+    const spawnComet = () => {
+      if (!heroVisible || document.hidden) return;
+      const vertical = Math.random() < 0.4;
+      const span = vertical ? fx.clientHeight : fx.clientWidth;
+      const lines = Math.floor((vertical ? fx.clientWidth : fx.clientHeight) / GRID);
+      if (lines < 1) return;
+      const c = document.createElement("span");
+      c.className = `fx-comet${vertical ? " fx-comet--v" : ""}`;
+      c.style.setProperty("--pos", `${Math.round(rand(1, lines)) * GRID}px`);
+      c.style.setProperty("--dist", `${span + 140}px`);
+      c.style.setProperty("--dur", `${(span / rand(260, 420)).toFixed(2)}s`);
+      c.addEventListener("animationend", () => c.remove());
+      fx.appendChild(c);
+    };
+
+    placeDots();
+    setTimeout(spawnComet, 600);
+    setInterval(spawnComet, small ? 2600 : 1600);
+
+    let fxWidth = fx.clientWidth;
+    window.addEventListener("resize", () => {
+      if (Math.abs(fx.clientWidth - fxWidth) > 80) {
+        fxWidth = fx.clientWidth;
+        placeDots();
+      }
+    });
+  }
+
   /* ---------- Colombo clock ---------- */
   const clocks = $$("[data-colombo-time]");
   if (clocks.length) {
