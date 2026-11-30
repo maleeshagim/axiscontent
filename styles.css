@@ -621,59 +621,6 @@ code {
   }
 }
 
-.circuit-rings {
-  position: relative;
-  width: min(860px, 145vw);
-  height: auto;
-  opacity: 0.9;
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
-  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: transform;
-}
-
-.ring-orbit {
-  transform-box: view-box;
-  transform-origin: 450px 450px;
-}
-
-.ring-orbit--cw {
-  animation: axisOrbitSpin 72s linear infinite;
-}
-
-.ring-orbit--ccw {
-  animation: axisOrbitSpin 96s linear infinite reverse;
-}
-
-@keyframes axisOrbitSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.ring-stroke {
-  stroke: var(--ring-stroke-color);
-  stroke-width: 1.2;
-}
-
-.ring-dashed {
-  stroke-dasharray: 6 8;
-}
-
-.ring-dashed-wide {
-  stroke-dasharray: 2 10;
-}
-
-.node-orange {
-  fill: var(--ring-node-orange);
-}
-
-.node-charcoal {
-  fill: var(--ring-node-charcoal);
-}
-
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -1175,536 +1122,6 @@ code {
    6. How It Works (Interactive Pipeline & Diagrams)
    ========================================================================== */
 
-.how-interactive {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.how-steps-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.how-step-btn {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.95rem;
-  padding: 1.05rem 1.15rem;
-  text-align: left;
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
-}
-
-.how-step-btn:hover {
-  border-color: var(--accent-border);
-}
-
-.how-step-btn.is-active {
-  border-color: var(--accent-primary);
-  background-color: var(--accent-soft);
-  box-shadow: var(--shadow-sm);
-}
-
-.how-step-btn__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-  font-size: 0.88rem;
-  font-weight: 800;
-  flex-shrink: 0;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.how-step-btn.is-active .how-step-btn__num {
-  background-color: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: var(--color-white);
-}
-
-.how-step-btn__body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.28rem;
-  flex: 1;
-  min-width: 0;
-}
-
-.how-step-btn__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.how-step-btn__title {
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.how-step-btn__icon {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-}
-
-.how-step-btn__icon--orange {
-  color: var(--accent-primary);
-}
-
-.how-step-btn__desc {
-  font-size: 0.89rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-}
-
-/* Interactive Visual Stage */
-.how-stage {
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-}
-
-.how-stage__topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 1.15rem;
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.how-stage__dots {
-  display: inline-flex;
-  gap: 0.35rem;
-}
-
-.how-stage__dots span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: var(--border-strong);
-}
-
-.how-stage__dots span:first-child {
-  background-color: var(--accent-primary);
-}
-
-.how-stage__status {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-.how-stage__nav {
-  display: inline-flex;
-  gap: 0.35rem;
-}
-
-.how-nav-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  transition: border-color var(--transition-fast), color var(--transition-fast);
-}
-
-.how-nav-btn:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-.how-panel {
-  padding: 1.4rem 1.25rem;
-  animation: howPanelFade 240ms ease;
-}
-
-@keyframes howPanelFade {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.diagram-header {
-  margin-bottom: 1.15rem;
-}
-
-.diagram-header--row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.diagram-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--accent-primary);
-  margin-bottom: 0.25rem;
-}
-
-.diagram-title {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.diagram-plan-pills,
-.diagram-pay-methods {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-
-.diagram-pill {
-  min-height: 38px;
-  padding: 0.4rem 0.85rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-secondary);
-  color: var(--text-muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: all var(--transition-fast);
-}
-
-.diagram-pill:hover {
-  border-color: var(--accent-border);
-  color: var(--text-primary);
-}
-
-.diagram-pill.is-selected {
-  background-color: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: var(--color-white);
-}
-
-/* Flow & Architecture Diagrams */
-.arch-diagram-wrap {
-  margin-bottom: 1.15rem;
-}
-
-.arch-base-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem 0.65rem;
-  padding: 0.45rem 0.85rem;
-  margin-bottom: 0.55rem;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.arch-base-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.arch-base-sep {
-  color: var(--text-subtle);
-}
-
-.arch-diagram-wrap .arch-diagram {
-  margin-bottom: 0;
-}
-
-.diagram-flow-row,
-.arch-diagram,
-.mini-workflow-canvas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  padding: 1.1rem;
-  background-color: var(--bg-secondary);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-md);
-  margin-bottom: 1.15rem;
-}
-
-.diagram-node,
-.arch-box,
-.wf-node {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0.9rem;
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
-}
-
-.diagram-node--highlight,
-.arch-box--n8n,
-.wf-node.is-running {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.wf-node.is-running {
-  transform: translateY(-2px);
-}
-
-.arch-box {
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
-  text-align: center;
-  padding: 0.65rem 0.85rem;
-}
-
-.arch-box__label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.diagram-arrow {
-  position: relative;
-  width: 34px;
-  height: 2px;
-  background-color: var(--border-strong);
-  border-radius: 2px;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.diagram-arrow__pulse {
-  position: absolute;
-  top: 0;
-  left: -14px;
-  width: 14px;
-  height: 100%;
-  background-color: var(--accent-primary);
-  animation: axisFlowPulse 1.6s linear infinite;
-}
-
-@keyframes axisFlowPulse {
-  from {
-    left: -14px;
-  }
-  to {
-    left: 34px;
-  }
-}
-
-.diagram-wa-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  align-items: stretch;
-}
-
-.diagram-wa-bubble {
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-md);
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--text-primary);
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
-/* Panel 2 Verify & Pay */
-.diagram-verify-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.9rem;
-}
-
-.diagram-card-mini {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.5rem;
-  padding: 1.15rem;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-}
-
-.diagram-card-mini__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background-color: var(--accent-soft);
-  color: var(--accent-primary);
-}
-
-.diagram-card-mini__icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.diagram-qr-graphic svg {
-  width: 50px;
-  height: 50px;
-  color: var(--text-primary);
-}
-
-.diagram-status-badge {
-  display: inline-block;
-  padding: 0.22rem 0.65rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--accent-border);
-  color: var(--accent-primary);
-  font-size: 0.76rem;
-  font-weight: 700;
-}
-
-/* Panel 3 Provisioning Log */
-.provision-log {
-  list-style: none;
-  margin: 0;
-  padding: 0.85rem 1rem;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.provision-line {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.83rem;
-  opacity: 0.35;
-  transform: translateX(-4px);
-  transition: opacity 280ms ease, transform 280ms ease;
-}
-
-.provision-line.is-done {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.provision-line code {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  background: transparent;
-  border: none;
-  padding: 0;
-}
-
-.prov-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--border-strong);
-  flex-shrink: 0;
-}
-
-.provision-line.is-done .prov-dot {
-  background-color: var(--accent-primary);
-}
-
-.prov-status {
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 0.12rem 0.45rem;
-  border-radius: 4px;
-  background-color: var(--accent-soft);
-  color: var(--accent-primary);
-}
-
-/* Panel 4 Live Workspace */
-.browser-url-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.85rem;
-  margin-bottom: 1rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.82rem;
-  color: var(--text-primary);
-  overflow-x: auto;
-}
-
-.lock-icon {
-  width: 15px;
-  height: 15px;
-  color: var(--accent-primary);
-  flex-shrink: 0;
-}
-
-.wf-node__dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: var(--accent-primary);
-}
-
-.mini-workflow-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.wf-status-text {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
 /* Connected 4-Step Pipeline Grid (How It Works) */
 .how-v2-pipeline {
   position: relative;
@@ -1893,6 +1310,11 @@ code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.72rem;
   color: var(--text-primary);
+  min-width: 0;
+}
+
+.how-v2-url span {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2066,10 +1488,6 @@ code {
   color: var(--text-on-dark);
 }
 
-.footer-region-sep {
-  color: var(--text-on-dark-muted);
-}
-
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -2150,7 +1568,16 @@ code {
   font-weight: 700;
   box-shadow: var(--shadow-lg);
   border: 1.5px solid var(--border-subtle);
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  transition: border-color var(--transition-fast), transform var(--transition-fast),
+    opacity var(--transition-fast), visibility var(--transition-fast);
+}
+
+/* Hidden while the final CTA / footer (which already offer WhatsApp) are on screen */
+.floating-wa.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
 }
 
 .floating-wa:hover {
@@ -2198,13 +1625,8 @@ code {
   .feature-card,
   .pricing-card,
   .floating-wa,
-  .circuit-rings {
+  .how-v2-card {
     transition: none;
-  }
-
-  .ring-orbit--cw,
-  .ring-orbit--ccw {
-    animation: none;
   }
 }
 
@@ -2240,16 +1662,6 @@ code {
 
   .usecases-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .diagram-verify-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .diagram-wa-preview {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
   }
 
   .floating-wa {
@@ -2310,12 +1722,6 @@ code {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .how-interactive {
-    grid-template-columns: 1fr 1.12fr;
-    gap: 2rem;
-    align-items: stretch;
-  }
-
   .cta-banner__inner {
     flex-direction: row;
     align-items: center;
@@ -2324,5 +1730,11 @@ code {
   .footer-top {
     grid-template-columns: 1.5fr 1fr 1fr;
     gap: 2.5rem;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 2rem;
   }
 }
