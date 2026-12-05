@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n8n Server Documentation — AXIS EDITION</title>
+  <meta
+    name="description"
+    content="Everything about the AXIS EDITION dedicated n8n server: packages, what's included, how ordering works, payment and renewals, support, rules and limits."
+  />
+  <meta name="theme-color" content="#0E0E0E" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/svg+xml" href="../../assests/img/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AXIS EDITION" />
+  <meta property="og:title" content="n8n Server Documentation — AXIS EDITION" />
+  <meta property="og:description" content="Packages, setup process, payment and renewals, support, rules and limits for the AXIS EDITION n8n server." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="docs.css" />
+</head>
+<body class="docs">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-wa" viewBox="0 0 32 32">
+        <path fill="#25D366" d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.63-1.74A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" />
+        <path fill="#FFFFFF" d="M22.34 19.38c-.34-.17-2.02-1-2.33-1.11-.31-.11-.54-.17-.77.17-.23.34-.88 1.11-1.08 1.34-.2.23-.4.26-.74.09-.34-.17-1.44-.53-2.74-1.69-1.01-.9-1.7-2.02-1.9-2.36-.2-.34-.02-.52.15-.69.15-.15.34-.4.51-.6.17-.2.23-.34.34-.57.11-.23.06-.43-.03-.6-.09-.17-.77-1.85-1.05-2.54-.28-.67-.56-.58-.77-.59h-.66c-.23 0-.6.09-.91.43-.31.34-1.2 1.17-1.2 2.85 0 1.68 1.23 3.31 1.4 3.54.17.23 2.41 3.68 5.84 5.16.82.35 1.45.56 1.95.72.82.26 1.56.22 2.15.13.66-.1 2.02-.83 2.31-1.63.28-.8.28-1.48.2-1.63-.09-.14-.31-.23-.65-.4z" />
+      </symbol>
+      <symbol id="i-n8n" viewBox="0 0 46 24">
+        <path d="M6 12H24.5M24.5 12C28.5 12 28.5 6 33 6H39.5M24.5 12C28.5 12 28.5 18 33 18" fill="none" stroke="#EA4B71" stroke-width="2.6" stroke-linecap="round" />
+        <g fill="#181818" stroke="#EA4B71" stroke-width="2.5">
+          <circle cx="6" cy="12" r="3.2" /><circle cx="15.2" cy="12" r="3.2" /><circle cx="24.5" cy="12" r="3.2" />
+          <circle cx="33" cy="6" r="3.2" /><circle cx="40.5" cy="6" r="3.2" /><circle cx="33" cy="18" r="3.2" />
+        </g>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#doc-main">Skip to content</a>
+
+  <!-- ===================== Header ===================== -->
+  <header class="header is-scrolled">
+    <div class="container header__inner">
+      <a href="../../" class="logo" aria-label="AXIS EDITION home">
+        <img src="../../assests/img/axislogo.png" alt="AXIS EDITION" class="logo__img" width="6434" height="661" decoding="async" />
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../../" class="nav__link">Home</a>
+        <a href="../../#pricing" class="nav__link">Pricing</a>
+        <a href="./" class="nav__link is-active" aria-current="page">Docs</a>
+        <a href="../../#faq" class="nav__link">FAQ</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="#" class="btn btn--primary btn--sm header__cta" data-wa="Hi AXIS EDITION, I read the n8n server documentation and I'd like to order.">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
+          Order on WhatsApp
+        </a>
+        <button type="button" class="icon-btn doc-toc-btn" id="toc-btn" aria-expanded="false" aria-controls="doc-toc">
+          <span class="sr-only">Show contents</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== Intro ===================== -->
+  <section class="doc-hero">
+    <div class="container">
+      <p class="doc-crumbs"><a href="../../">Home</a> <span aria-hidden="true">/</span> Docs <span aria-hidden="true">/</span> n8n server</p>
+      <div class="doc-hero__badge">
+        <svg viewBox="0 0 46 24" aria-hidden="true"><use href="#i-n8n" /></svg>
+        <span>n8n Cloud VPS</span>
+      </div>
+      <h1 class="doc-hero__title">n8n Server Documentation</h1>
+      <p class="doc-hero__lead">
+        Everything you need to know about the AXIS EDITION dedicated n8n server — what you get, how ordering works,
+        payments and renewals, what we support, and the rules that keep the service safe for everyone.
+      </p>
+      <ul class="doc-facts" aria-label="Quick facts">
+        <li><strong>From Rs. 3,330</strong><span>per month</span></li>
+        <li><strong>Within 2 hours</strong><span>setup after payment*</span></li>
+        <li><strong>24/7</strong><span>server monitoring</span></li>
+        <li><strong>LKR</strong><span>bank transfer</span></li>
+      </ul>
+      <p class="doc-footnote">* During business hours.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Body ===================== -->
+  <div class="container doc-layout">
+    <aside class="doc-toc" id="doc-toc" aria-label="On this page">
+      <p class="doc-toc__title">On this page</p>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#server">Server specifications</a>
+        <a href="#included">What's included</a>
+        <a href="#packages">Packages &amp; pricing</a>
+        <a href="#get-started">How to get started</a>
+        <a href="#payment">Payment &amp; renewals</a>
+        <a href="#support">Help &amp; support</a>
+        <a href="#backups">Backups &amp; your data</a>
+        <a href="#rules">Rules &amp; acceptable use</a>
+        <a href="#limits">Limits at a glance</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </aside>
+
+    <main class="doc-content" id="doc-main">
+      <!-- Overview -->
+      <section class="doc-section" id="overview">
+        <h2>Overview</h2>
+        <p>
+          Is your laptop slowing down since you installed n8n? Do your automations stop whenever you shut it down?
+          AXIS EDITION gives you a <strong>high-performance n8n server that runs 24 hours a day</strong>, at an
+          affordable monthly price in Sri Lanka.
+        </p>
+        <div class="doc-cards doc-cards--3">
+          <div class="doc-card">
+            <span class="doc-card__icon">⚙️</span>
+            <h3>We install n8n</h3>
+            <p>Your server comes with n8n fully installed and configured. No Linux or Docker knowledge needed.</p>
+          </div>
+          <div class="doc-card">
+            <span class="doc-card__icon">🧩</span>
+            <h3>You build workflows</h3>
+            <p>All you do is log in to your n8n dashboard and start building automations.</p>
+          </div>
+          <div class="doc-card">
+            <span class="doc-card__icon">🛡️</span>
+            <h3>We watch the server</h3>
+            <p>The AXIS EDITION team keeps an eye on your server around the clock.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Server -->
+      <section class="doc-section" id="server">
+        <h2>Server specifications</h2>
+        <p>Every package uses the same dedicated server. Longer packages simply cost less per month.</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <tbody>
+              <tr><th scope="row">CPU</th><td>4 vCPU cores</td></tr>
+              <tr><th scope="row">Memory</th><td>8 GB RAM</td></tr>
+              <tr><th scope="row">Storage</th><td>100 GB SSD</td></tr>
+              <tr><th scope="row">Network traffic</th><td>Unlimited (in and out)</td></tr>
+              <tr><th scope="row">Server location</th><td>Europe (EU)</td></tr>
+              <tr><th scope="row">Operating system</th><td>Ubuntu LTS</td></tr>
+              <tr><th scope="row">Isolation</th><td>One dedicated virtual private server (VPS) per customer</td></tr>
+              <tr><th scope="row">Time zone</th><td>n8n pre-set to <code>Asia/Colombo</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-callout doc-callout--info">
+          <strong>Why Europe?</strong> EU data centers have fast routes to the services your workflows call most —
+          Claude, OpenAI, Gemini, Google and Meta/WhatsApp.
+        </div>
+      </section>
+
+      <!-- Included -->
+      <section class="doc-section" id="included">
+        <h2>What's included</h2>
+        <ul class="doc-checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>n8n Community Edition</strong>, installed and configured for you</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Unlimited n8n workflows</strong></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Owner (admin) account</strong>, plus additional member accounts for your team</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>HTTPS / SSL</strong> set up automatically (Let's Encrypt)</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Free sub-domain</strong> such as <code>yourname.axisedition.com</code>, or connect your own domain</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Daily n8n backups</strong></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Production stack:</strong> Docker, PostgreSQL 16 and a Caddy reverse proxy</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>UFW firewall</strong> configured out of the box</span></li>
+        </ul>
+      </section>
+
+      <!-- Packages -->
+      <section class="doc-section" id="packages">
+        <h2>Packages &amp; pricing</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table doc-table--grid doc-table--prices">
+            <thead>
+              <tr><th scope="col">Package</th><th scope="col">Price</th><th scope="col">Per month</th><th scope="col">You save</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 Month</td><td><strong>Rs. 3,990</strong></td><td>Rs. 3,990</td><td>—</td></tr>
+              <tr><td>2 Months</td><td><strong>Rs. 6,990</strong></td><td>Rs. 3,495</td><td><span class="doc-tag">Rs. 990</span></td></tr>
+              <tr class="is-best"><td>3 Months <span class="doc-tag doc-tag--orange">Best value</span></td><td><strong>Rs. 9,990</strong></td><td>Rs. 3,330</td><td><span class="doc-tag">Rs. 1,980</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-callout">
+          <strong>Payment:</strong> Sri Lankan bank transfer in LKR. No credit card or USD card needed.
+          Renewals stay at the same rate.
+        </div>
+      </section>
+
+      <!-- Get started -->
+      <section class="doc-section" id="get-started">
+        <h2>How to get started</h2>
+        <ol class="doc-steps">
+          <li>
+            <span class="doc-steps__num">1</span>
+            <div>
+              <h3>Choose your package</h3>
+              <p>Pick 1, 2 or 3 months and message us on WhatsApp.</p>
+            </div>
+          </li>
+          <li>
+            <span class="doc-steps__num">2</span>
+            <div>
+              <h3>Pay and send the slip</h3>
+              <p>Make the bank transfer and send us the payment slip. We may also ask for a quick human verification.</p>
+            </div>
+          </li>
+          <li>
+            <span class="doc-steps__num">3</span>
+            <div>
+              <h3>Receive your n8n login link</h3>
+              <p>We set up your server and send your n8n login link — within 2 hours of payment, during business hours.</p>
+            </div>
+          </li>
+        </ol>
+        <a href="#" class="btn btn--primary" data-wa="Hi AXIS EDITION, I'd like to order a dedicated n8n server.">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
+          Start on WhatsApp
+        </a>
+      </section>
+
+      <!-- Payment & renewals -->
+      <section class="doc-section" id="payment">
+        <h2>Payment &amp; renewals</h2>
+        <p>Here is what happens over the life of a package:</p>
+        <ol class="doc-timeline">
+          <li>
+            <span class="doc-timeline__when">Payment received</span>
+            <p>Your server is set up and handed over <strong>within 2 hours</strong> (during business hours).</p>
+          </li>
+          <li>
+            <span class="doc-timeline__when">5 days before expiry</span>
+            <p>We send you a <strong>reminder</strong> so you can renew in time.</p>
+          </li>
+          <li>
+            <span class="doc-timeline__when">Before the package ends</span>
+            <p>Renew your package for 1, 2 or 3 months. <strong>Renewals must be made before the current period ends.</strong></p>
+          </li>
+          <li class="is-warn">
+            <span class="doc-timeline__when">Not renewed</span>
+            <p>Your n8n server is <strong>suspended</strong>.</p>
+          </li>
+          <li class="is-danger">
+            <span class="doc-timeline__when">7 days after suspension</span>
+            <p>Your server data is <strong>permanently deleted</strong>.</p>
+          </li>
+        </ol>
+        <div class="doc-callout doc-callout--warn">
+          <strong>Don't lose your work:</strong> renew before your package ends, or export your workflows before the
+          data is deleted.
+        </div>
+      </section>
+
+      <!-- Support -->
+      <section class="doc-section" id="support">
+        <h2>Help &amp; support</h2>
+        <div class="doc-cards doc-cards--2">
+          <div class="doc-card doc-card--yes">
+            <h3><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>We help with</h3>
+            <ul>
+              <li>The server itself</li>
+              <li>The n8n installation</li>
+              <li>Logging in to n8n</li>
+              <li>Backups</li>
+              <li>Uptime, SSL and other server-related issues</li>
+            </ul>
+          </div>
+          <div class="doc-card doc-card--no">
+            <h3><svg class="ico" aria-hidden="true"><use href="#i-x" /></svg>Not covered</h3>
+            <ul>
+              <li>Building your n8n workflows</li>
+              <li>Custom code inside your workflows</li>
+              <li>Problems with third-party services (Google, external APIs and so on)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="doc-callout doc-callout--info">
+          <strong>Maintenance:</strong> the service may stop for a short time during maintenance. We always let you know
+          in advance.
+        </div>
+      </section>
+
+      <!-- Backups -->
+      <section class="doc-section" id="backups">
+        <h2>Backups &amp; your data</h2>
+        <ul class="doc-list">
+          <li>Your n8n data is <strong>backed up every day</strong>.</li>
+          <li>We still recommend <strong>exporting your important workflows</strong> and keeping a copy on your side.</li>
+          <li>If a package is not renewed, data is deleted <strong>7 days after the server is suspended</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- Rules -->
+      <section class="doc-section" id="rules">
+        <h2>Rules &amp; acceptable use</h2>
+        <p>To keep our infrastructure clean and safe, the following uses are <strong>strictly prohibited</strong>:</p>
+        <div class="doc-banned">
+          <span>Sending spam emails</span>
+          <span>Crypto mining</span>
+          <span>Port scanning</span>
+          <span>DDoS attacks</span>
+          <span>Hacking</span>
+          <span>Phishing</span>
+          <span>Any illegal activity</span>
+        </div>
+        <div class="doc-callout doc-callout--danger">
+          <strong>If misuse is found,</strong> the service is suspended immediately and <strong>payments are not refunded</strong>.
+        </div>
+        <h3 class="doc-sub">Account security</h3>
+        <p>
+          Keeping your n8n login details (username and password) safe is <strong>your responsibility</strong>.
+          Do not share them with other people.
+        </p>
+        <h3 class="doc-sub">Human verification</h3>
+        <p>
+          We may ask for a quick human verification before setting up a server. This helps us prevent abuse, spam
+          and illegal traffic.
+        </p>
+      </section>
+
+      <!-- Limits -->
+      <section class="doc-section" id="limits">
+        <h2>Limits at a glance</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table doc-table--grid">
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Limit</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Server resources</td><td>4 vCPU · 8 GB RAM · 100 GB SSD</td></tr>
+              <tr><td>Servers per package</td><td>1 dedicated VPS</td></tr>
+              <tr><td>n8n edition</td><td>Community Edition</td></tr>
+              <tr><td>Workflows</td><td>Unlimited</td></tr>
+              <tr><td>Network traffic</td><td>Unlimited</td></tr>
+              <tr><td>Setup time</td><td>Within 2 hours of payment, during business hours</td></tr>
+              <tr><td>Renewal reminder</td><td>5 days before expiry</td></tr>
+              <tr><td>Data kept after suspension</td><td>7 days, then permanently deleted</td></tr>
+              <tr><td>Refunds after misuse</td><td>None</td></tr>
+              <tr><td>Support scope</td><td>Server, n8n installation, login and backups only</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="doc-section doc-contact" id="contact">
+        <h2>Contact</h2>
+        <p>Questions before ordering, or need help with your server? Reach us here:</p>
+        <div class="doc-contact__links">
+          <a href="#" class="btn btn--primary" data-wa="Hi AXIS EDITION, I have a question about the n8n server.">
+            <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
+            WhatsApp 070 332 1095
+          </a>
+          <a href="mailto:support@axisedition.com" class="btn btn--ghost">support@axisedition.com</a>
+          <a href="https://www.facebook.com/profile.php?id=61597230651553" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="footer doc-footer">
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year">2026</span> AXIS EDITION. All rights reserved.</p>
+      <a href="../../" class="footer__top">← Back to the website</a>
+    </div>
+  </footer>
+
+  <a href="#" class="fab" data-wa="Hi AXIS EDITION, I'd like to chat about a dedicated n8n VPS server." aria-label="Chat with AXIS EDITION on WhatsApp">
+    <svg aria-hidden="true"><use href="#i-wa" /></svg>
+    <span class="fab__label">Chat with us</span>
+  </a>
+
+  <script src="docs.js"></script>
+</body>
+</html>

@@ -47,25 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- Theme ---------- */
-  const themeBtn = $("#theme-toggle");
-  const metaTheme = $("#meta-theme-color");
-  const setTheme = (t) => {
-    document.documentElement.setAttribute("data-theme", t);
-    if (metaTheme) metaTheme.content = t === "dark" ? "#0E0E0E" : "#FFFFFF";
-    try {
-      localStorage.setItem("axis_theme", t);
-    } catch (e) {
-      /* storage unavailable */
-    }
-  };
-  setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
-  themeBtn?.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    if (document.startViewTransition && !reduceMotion) document.startViewTransition(() => setTheme(next));
-    else setTheme(next);
-  });
-
   /* ---------- Mobile menu ---------- */
   const menuBtn = $("#menu-btn");
   const menu = $("#mobile-menu");
@@ -245,8 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     };
     const IMG = {
-      n8nDark: svgImg(n8nSvg("#1C1C1C")),
-      n8nLight: svgImg(n8nSvg("#FFFFFF")),
+      n8n: svgImg(n8nSvg("#1C1C1C")),
       wa: fromSymbol("i-wa"),
       pg: fromSymbol("i-pg"),
       docker: fromSymbol("i-docker"),
@@ -311,11 +291,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
     const palette = () => {
-      const dark = document.documentElement.getAttribute("data-theme") !== "light";
       return {
-        dark,
-        ink: dark ? "255, 255, 255" : "26, 26, 26",
-        card: dark ? "#1C1C1C" : "#FFFFFF",
+        ink: "255, 255, 255",
+        card: "#1C1C1C",
         orange: "230, 126, 34",
         pink: "234, 75, 113",
         green: "37, 211, 102",
@@ -660,7 +638,7 @@ document.addEventListener("DOMContentLoaded", () => {
     /* --- Draw --- */
     const drawIcon = (n, P) => {
       const size = n.h * 0.5;
-      const img = n.kind.k === "n8n" ? (P.dark ? IMG.n8nDark : IMG.n8nLight) : IMG[n.kind.k];
+      const img = IMG[n.kind.k];
       if (img) {
         if (!img.complete || !img.naturalWidth) return;
         const iw = n.kind.k === "n8n" ? n.w * 0.68 : size;
