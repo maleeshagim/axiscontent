@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXIS EDITION — site interactions
+   AXIS EDITION: site interactions
    ========================================================================== */
 
 const CONFIG = {
@@ -849,8 +849,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const updateHint = () => {
       if (!hint) return;
       hint.lastChild.textContent = canDrag()
-        ? "Drag the nodes to rewire the workflow — click to run it"
-        : "Move your cursor over the workflow — click to run it";
+        ? "Drag the nodes to rewire the workflow, or click to run it"
+        : "Move your cursor over the workflow, or click to run it";
     };
 
     const resize = () => {

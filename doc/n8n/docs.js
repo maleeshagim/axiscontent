@@ -1,4 +1,4 @@
-/* AXIS EDITION — n8n documentation page */
+/* AXIS EDITION: n8n documentation page */
 
 const CONFIG = {
   whatsappNumber: "94703321095", // 070 332 1095 in international format
