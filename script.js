@@ -1109,6 +1109,93 @@ document.addEventListener("DOMContentLoaded", () => {
     fabTargets.forEach((t) => fabObs.observe(t));
   }
 
+  /* ---------- Laptop mockup: first n8n login (example) ---------- */
+  const lpScreen = $("#laptop-screen");
+  if (lpScreen) {
+    const setup = $("#lp-setup");
+    const editor = $("#lp-editor");
+    const path = $("#lp-path");
+    const nextBtn = $("#lp-next");
+    const inputs = $$(".lp-input", setup);
+    let lpVisible = false;
+
+    const runLaptop = async () => {
+      for (;;) {
+        if (!lpVisible || document.hidden) {
+          await wait(400);
+          continue;
+        }
+        // reset to the empty setup form
+        inputs.forEach((el) => {
+          el.textContent = "";
+          el.classList.remove("is-typing");
+        });
+        editor.classList.remove("is-active");
+        setup.classList.add("is-active");
+        path.textContent = "/setup";
+        await wait(900);
+
+        // type each field like a real person
+        for (const el of inputs) {
+          el.classList.add("is-typing");
+          const text = el.dataset.lpType;
+          for (let i = 1; i <= text.length; i += 1) {
+            el.textContent = text.slice(0, i);
+            await wait(55 + Math.random() * 55);
+          }
+          el.classList.remove("is-typing");
+          await wait(220);
+        }
+
+        // press Next
+        await wait(350);
+        nextBtn.classList.add("is-pressed");
+        await wait(180);
+        nextBtn.classList.remove("is-pressed");
+        await wait(250);
+
+        // land in the empty editor
+        setup.classList.remove("is-active");
+        editor.classList.add("is-active");
+        path.textContent = "/home/workflows";
+        await wait(4500);
+      }
+    };
+
+    // 3D tilt that follows the mouse (desktop), plus a gentle float
+    const laptop = $("#laptop");
+    const laptopBody = $("#laptop-body");
+    const access = $("#access");
+    if (laptop && laptopBody && access && !reduceMotion) {
+      laptop.classList.add("is-floating");
+      if (finePointer) {
+        access.addEventListener("pointermove", (e) => {
+          const r = laptop.getBoundingClientRect();
+          const nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 1.2)));
+          const ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 1.2)));
+          laptopBody.style.setProperty("--ry", `${(nx * 10).toFixed(2)}deg`);
+          laptopBody.style.setProperty("--rx", `${(-ny * 6).toFixed(2)}deg`);
+        });
+        access.addEventListener("pointerleave", () => {
+          laptopBody.style.setProperty("--ry", "0deg");
+          laptopBody.style.setProperty("--rx", "0deg");
+        });
+      }
+    }
+
+    if (reduceMotion) {
+      // calm version: just show the filled-in form
+      inputs.forEach((el) => (el.textContent = el.dataset.lpType));
+    } else {
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((e) => (lpVisible = e[0].isIntersecting), { threshold: 0.3 }).observe(lpScreen);
+      } else {
+        lpVisible = true;
+      }
+      runLaptop();
+    }
+  }
+
   /* ---------- Monitoring dashboard demo (example data) ---------- */
   const monChart = $("#mon-cpu-line");
   if (monChart) {

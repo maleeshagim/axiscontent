@@ -1277,6 +1277,492 @@ code {
   animation: caret 1s steps(1) infinite;
 }
 
+/* ---------- Your n8n access (laptop mockup) ---------- */
+#access {
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.laptop {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+/* 3D stage: the camera */
+.laptop__stage {
+  position: relative;
+  perspective: 2200px;
+  perspective-origin: 50% 30%;
+  padding: 2% 7% 0 9%;
+}
+
+/* The laptop itself, angled in space. --ry/--rx follow the mouse on desktop. */
+.laptop__body {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-14deg + var(--rx, 0deg))) rotateY(calc(-13deg + var(--ry, 0deg)));
+  transition: transform 0.9s var(--ease);
+  /* reclaim the layout space taken by the deck before it folds flat */
+  margin-bottom: -30%;
+}
+
+.laptop.is-floating .laptop__body {
+  animation: laptop-float 7s ease-in-out infinite;
+}
+
+@keyframes laptop-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* Screen lid: dark aluminium frame, tilted slightly back */
+.laptop__lid {
+  position: relative;
+  padding: 2.6% 2.6% 3.4%;
+  border-radius: 16px 16px 4px 4px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.14), transparent 30%),
+    linear-gradient(180deg, #2c2c30, #161618);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 1.5px #0a0a0b;
+  transform-origin: 50% 100%;
+  transform: rotateX(12deg);
+  backface-visibility: hidden;
+}
+
+.laptop__cam {
+  position: absolute;
+  top: 1.1%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3b5470, #07090c 60%);
+  box-shadow: 0 0 0 1.5px #222;
+  transform: translateX(-50%);
+}
+
+.laptop__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f5f5f6;
+  container-type: inline-size;
+  font-family: var(--font);
+  color: #2d2e33;
+  --surface: #fff; /* n8n logo circles render white on this light screen */
+  box-shadow: 0 0 0 1px #000;
+}
+
+/* glossy reflection across the glass */
+.laptop__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 32%, transparent 33%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+/* Keyboard deck: folds flat toward the viewer from the hinge */
+.laptop__deck {
+  position: relative;
+  aspect-ratio: 16 / 8.6;
+  margin: 0 -1.5%;
+  border-radius: 4px 4px 22px 22px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, #2f2f33, #1d1d20 70%, #18181a);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 -6px 0 #121214;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+}
+
+/* keys drawn as a grid */
+.laptop__keys {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 7%;
+  height: 47%;
+  border-radius: 6px;
+  background-color: #0e0e10;
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 13.5%, #0e0e10 13.5% 16.67%),
+    repeating-linear-gradient(90deg, #26262a 0 6%, #0e0e10 6% 6.9%);
+  box-shadow: inset 0 0 0 3px #0e0e10;
+}
+
+.laptop__pad {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 34%;
+  height: 30%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #29292d, #222226);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: translateX(-50%);
+}
+
+/* finger notch on the front lip */
+.laptop__notch {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 16%;
+  height: 3%;
+  border-radius: 10px 10px 0 0;
+  background: #0d0d0e;
+  transform: translateX(-50%);
+}
+
+/* soft floor shadow and brand glow under the laptop */
+.laptop__floor {
+  position: absolute;
+  left: 6%;
+  right: 2%;
+  bottom: 16%;
+  height: 30%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(0, 0, 0, 0.8), transparent 80%),
+    radial-gradient(closest-side, rgba(230, 126, 34, 0.5), rgba(234, 75, 113, 0.2) 60%, transparent);
+  filter: blur(22px);
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.laptop::before {
+  content: "";
+  position: absolute;
+  inset: -6% 0 10%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(234, 75, 113, 0.18), rgba(230, 126, 34, 0.1) 55%, transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+
+/* Browser bar inside the screen (sizes follow the screen width) */
+.lp-browser {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  height: 7.5cqw;
+  padding: 0 2.2cqw;
+  background: #e9e9ec;
+  border-bottom: 1px solid #dcdce0;
+}
+
+.lp-browser__dots {
+  display: inline-flex;
+  gap: 0.9cqw;
+}
+
+.lp-browser__dots i {
+  width: 1.5cqw;
+  height: 1.5cqw;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.lp-browser__dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.lp-browser__dots i:nth-child(3) {
+  background: #28c840;
+}
+
+.lp-browser__url {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 1cqw;
+  height: 4.6cqw;
+  padding: 0 2cqw;
+  border-radius: 2.3cqw;
+  background: #fff;
+  font-family: var(--mono);
+  font-size: 2cqw;
+  color: #55565c;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.lp-browser__url svg {
+  width: 2cqw;
+  height: 2cqw;
+  flex-shrink: 0;
+  color: #1fa855;
+}
+
+/* Views */
+.lp-view {
+  position: absolute;
+  inset: 7.5cqw 0 0;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.lp-view.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* Step 1: setup form */
+.lp-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4cqw;
+}
+
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1cqw;
+}
+
+.lp-brand svg {
+  width: 8cqw;
+  height: 4.2cqw;
+}
+
+.lp-brand b {
+  font-size: 4.2cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #2d2e33;
+}
+
+.lp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7cqw;
+  width: 52cqw;
+  padding: 3cqw 3.4cqw;
+  border-radius: 1.4cqw;
+  background: #fff;
+  border: 1px solid #e3e3e8;
+  box-shadow: 0 1.5cqw 4cqw -2cqw rgba(0, 0, 0, 0.18);
+}
+
+.lp-card__title {
+  font-size: 2.6cqw;
+  font-weight: 700;
+}
+
+.lp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6cqw;
+}
+
+.lp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6cqw;
+}
+
+.lp-field span {
+  font-size: 1.6cqw;
+  font-weight: 600;
+  color: #55565c;
+}
+
+.lp-input {
+  display: flex;
+  align-items: center;
+  height: 4.4cqw;
+  padding: 0 1.4cqw;
+  border-radius: 0.8cqw;
+  border: 1px solid #d6d6dc;
+  background: #fff;
+  font-style: normal;
+  font-size: 1.9cqw;
+  color: #2d2e33;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.lp-input.is-typing {
+  border-color: #ff6d5a;
+  box-shadow: 0 0 0 0.4cqw rgba(255, 109, 90, 0.18);
+}
+
+.lp-input.is-typing::after {
+  content: "";
+  width: 1px;
+  height: 2.4cqw;
+  margin-left: 1px;
+  background: #2d2e33;
+  animation: caret 1s steps(1) infinite;
+}
+
+.lp-input--pw {
+  letter-spacing: 0.1em;
+}
+
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 4.6cqw;
+  margin-top: 0.6cqw;
+  border-radius: 0.8cqw;
+  background: #ff6d5a;
+  color: #fff;
+  font-size: 2cqw;
+  font-weight: 700;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.lp-btn.is-pressed {
+  transform: scale(0.96);
+  filter: brightness(0.9);
+}
+
+.lp-btn--sm {
+  height: 3.8cqw;
+  margin: 0;
+  padding: 0 1.8cqw;
+  font-size: 1.6cqw;
+}
+
+/* Step 2: empty editor */
+.lp-editor {
+  display: flex;
+}
+
+.lp-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2cqw;
+  width: 7cqw;
+  padding-top: 2cqw;
+  background: #fff;
+  border-right: 1px solid #e3e3e8;
+}
+
+.lp-side svg {
+  width: 5cqw;
+  height: 2.6cqw;
+}
+
+.lp-side i {
+  width: 2.6cqw;
+  height: 2.6cqw;
+  border-radius: 0.6cqw;
+  background: #ececf0;
+}
+
+.lp-canvas {
+  position: relative;
+  flex: 1;
+  background-image: radial-gradient(#d4d4da 1px, transparent 1px);
+  background-size: 2.6cqw 2.6cqw;
+}
+
+.lp-canvas__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 7cqw;
+  padding: 0 2.6cqw;
+  background: #fff;
+  border-bottom: 1px solid #e3e3e8;
+  font-size: 2.2cqw;
+}
+
+.lp-add {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4cqw;
+  transform: translate(-50%, -50%);
+  font-size: 1.9cqw;
+  font-weight: 600;
+  color: #55565c;
+}
+
+.lp-add__plus {
+  display: grid;
+  place-items: center;
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 1.6cqw;
+  border: 0.35cqw dashed #b8b8c0;
+  font-size: 5cqw;
+  font-weight: 300;
+  color: #8a8a92;
+}
+
+.lp-editor.is-active .lp-add__plus {
+  animation: lp-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes lp-pulse {
+  50% {
+    border-color: #ff6d5a;
+    color: #ff6d5a;
+    transform: scale(1.05);
+  }
+}
+
+.lp-toast {
+  position: absolute;
+  right: 2.4cqw;
+  top: 9cqw;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 1.4cqw 2cqw;
+  border-radius: 1cqw;
+  background: #fff;
+  border: 1px solid #e3e3e8;
+  box-shadow: 0 1cqw 3cqw -1cqw rgba(0, 0, 0, 0.25);
+  font-size: 1.7cqw;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(-1cqw);
+  transition: opacity 0.4s 0.4s, transform 0.4s 0.4s;
+}
+
+.lp-toast i {
+  display: grid;
+  place-items: center;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  border-radius: 50%;
+  background: #1fa855;
+  color: #fff;
+  font-style: normal;
+  font-size: 1.5cqw;
+}
+
+.lp-editor.is-active .lp-toast {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---------- Monitoring ---------- */
 #monitoring {
   border-bottom: 1px solid var(--border);
