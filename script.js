@@ -1044,7 +1044,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { ok: "PostgreSQL 16 container healthy" },
     { ok: "n8n (stable) started · TZ=Asia/Colombo" },
     { ok: "Caddy: TLS certificate issued (Let's Encrypt)" },
-    { ok: "Daily backups scheduled · 7-day rolling" },
+    { ok: "Daily backups scheduled · last 10 days kept" },
     { blank: true },
     { live: "https://yourname.axisedition.com" },
   ];
@@ -1117,6 +1117,67 @@ document.addEventListener("DOMContentLoaded", () => {
       fab.classList.toggle("is-hidden", seen.size > 0);
     });
     fabTargets.forEach((t) => fabObs.observe(t));
+  }
+
+  /* ---------- Monitoring dashboard demo (example data) ---------- */
+  const monChart = $("#mon-cpu-line");
+  if (monChart) {
+    const POINTS = 40;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    let cpu = 18;
+    let mem = 2.8;
+    const cpuHist = [];
+    const memHist = [];
+    // Healthy-looking example data: CPU settles around 15-30%, with occasional short spikes
+    const nextCpu = () => {
+      const spike = Math.random() < 0.08 ? 18 + Math.random() * 22 : 0;
+      cpu = clamp(cpu * 0.6 + 20 * 0.4 + (Math.random() - 0.5) * 8 + spike, 6, 70);
+      return cpu;
+    };
+    const nextMem = () => {
+      mem = clamp(mem * 0.9 + 2.8 * 0.1 + (Math.random() - 0.5) * 0.12, 2.4, 3.4);
+      return mem;
+    };
+    for (let i = 0; i < POINTS; i += 1) {
+      cpuHist.push(nextCpu());
+      memHist.push(nextMem());
+    }
+
+    const toPts = (arr, max) =>
+      arr.map((v, i) => `${((i / (POINTS - 1)) * 300).toFixed(1)},${(106 - (v / max) * 96).toFixed(1)}`).join(" ");
+
+    const render = () => {
+      const c = toPts(cpuHist, 100);
+      monChart.setAttribute("points", c);
+      $("#mon-mem-line").setAttribute("points", toPts(memHist, 8));
+      $("#mon-cpu-area").setAttribute("d", `M0,110 L${c.split(" ").join(" L")} L300,110 Z`);
+      const lastCpu = Math.round(cpuHist[POINTS - 1]);
+      const lastMem = memHist[POINTS - 1];
+      $("#mon-cpu").textContent = lastCpu;
+      $("#mon-cpu-bar").style.setProperty("--v", (lastCpu / 100).toFixed(3));
+      $("#mon-mem").textContent = lastMem.toFixed(1);
+      $("#mon-mem-bar").style.setProperty("--v", (lastMem / 8).toFixed(3));
+      $("#mon-down").textContent = (0.6 + Math.random() * 2.2).toFixed(1);
+      $("#mon-up").textContent = (0.1 + Math.random() * 0.6).toFixed(1);
+    };
+
+    const step = () => {
+      cpuHist.push(nextCpu());
+      memHist.push(nextMem());
+      cpuHist.shift();
+      memHist.shift();
+      render();
+    };
+
+    render();
+    let monVisible = false;
+    const monEl = $(".mon");
+    if (monEl && "IntersectionObserver" in window) {
+      new IntersectionObserver((e) => (monVisible = e[0].isIntersecting)).observe(monEl);
+    }
+    setInterval(() => {
+      if (monVisible && !document.hidden) step();
+    }, reduceMotion ? 4000 : 1600);
   }
 
   initReveal();

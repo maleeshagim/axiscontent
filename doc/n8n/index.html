@@ -92,7 +92,7 @@
         payments and renewals, what we support, and the rules that keep the service safe for everyone.
       </p>
       <ul class="doc-facts" aria-label="Quick facts">
-        <li><strong>From Rs. 3,330</strong><span>per month</span></li>
+        <li><strong>From Rs. 4,330</strong><span>per month</span></li>
         <li><strong>Within 2 hours</strong><span>setup after payment*</span></li>
         <li><strong>24/7</strong><span>server monitoring</span></li>
         <li><strong>LKR</strong><span>bank transfer</span></li>
@@ -109,6 +109,7 @@
         <a href="#overview">Overview</a>
         <a href="#server">Server specifications</a>
         <a href="#included">What's included</a>
+        <a href="#monitoring">Server monitoring</a>
         <a href="#packages">Packages &amp; pricing</a>
         <a href="#get-started">How to get started</a>
         <a href="#payment">Payment &amp; renewals</a>
@@ -181,10 +182,47 @@
           <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Owner (admin) account</strong>, plus additional member accounts for your team</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>HTTPS / SSL</strong> set up automatically (Let's Encrypt)</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Free sub-domain</strong> such as <code>yourname.axisedition.com</code>, or connect your own domain</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Daily n8n backups</strong></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Daily n8n backups</strong>, with the last 10 days kept</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Production stack:</strong> Docker, PostgreSQL 16 and a Caddy reverse proxy</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>UFW firewall</strong> configured out of the box</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Live monitoring dashboard</strong> to see your server's CPU, memory, disk and network use</span></li>
         </ul>
+      </section>
+
+      <!-- Monitoring -->
+      <section class="doc-section" id="monitoring">
+        <h2>Server monitoring</h2>
+        <p>
+          Every server comes with its own <strong>private monitoring dashboard</strong>. We send you the dashboard
+          link together with your n8n login link, so you can see how your server is doing anytime, from any device.
+        </p>
+        <div class="doc-cards doc-cards--2">
+          <div class="doc-card">
+            <span class="doc-card__icon">📊</span>
+            <h3>What you can see</h3>
+            <ul>
+              <li>CPU usage, live</li>
+              <li>Memory (RAM) usage</li>
+              <li>Disk space used and free</li>
+              <li>Network traffic in and out</li>
+              <li>History charts over time</li>
+            </ul>
+          </div>
+          <div class="doc-card">
+            <span class="doc-card__icon">🔎</span>
+            <h3>What it helps with</h3>
+            <ul>
+              <li>Seeing when your heavy workflows run</li>
+              <li>Checking how much room your server has left</li>
+              <li>Spotting a workflow that uses too much CPU or memory</li>
+              <li>Keeping an eye on disk space as your data grows</li>
+            </ul>
+          </div>
+        </div>
+        <div class="doc-callout doc-callout--info">
+          <strong>Something looks wrong?</strong> If your server stays at very high CPU, memory or disk use, message us
+          on WhatsApp and we'll take a look at the server side.
+        </div>
       </section>
 
       <!-- Packages -->
@@ -196,9 +234,9 @@
               <tr><th scope="col">Package</th><th scope="col">Price</th><th scope="col">Per month</th><th scope="col">You save</th></tr>
             </thead>
             <tbody>
-              <tr><td>1 Month</td><td><strong>Rs. 3,990</strong></td><td>Rs. 3,990</td><td>None</td></tr>
-              <tr><td>2 Months</td><td><strong>Rs. 6,990</strong></td><td>Rs. 3,495</td><td><span class="doc-tag">Rs. 990</span></td></tr>
-              <tr class="is-best"><td>3 Months <span class="doc-tag doc-tag--orange">Best value</span></td><td><strong>Rs. 9,990</strong></td><td>Rs. 3,330</td><td><span class="doc-tag">Rs. 1,980</span></td></tr>
+              <tr><td>1 Month</td><td><strong>Rs. 4,990</strong></td><td>Rs. 4,990</td><td>None</td></tr>
+              <tr><td>2 Months</td><td><strong>Rs. 8,990</strong></td><td>Rs. 4,495</td><td><span class="doc-tag">Rs. 990</span></td></tr>
+              <tr class="is-best"><td>3 Months <span class="doc-tag doc-tag--orange">Best value</span></td><td><strong>Rs. 12,990</strong></td><td>Rs. 4,330</td><td><span class="doc-tag">Rs. 1,980</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -229,8 +267,8 @@
           <li>
             <span class="doc-steps__num">3</span>
             <div>
-              <h3>Receive your n8n login link</h3>
-              <p>We set up your server and send your n8n login link within 2 hours of payment, during business hours.</p>
+              <h3>Receive your login links</h3>
+              <p>We set up your server and send your n8n login link and your monitoring dashboard link within 2 hours of payment, during business hours.</p>
             </div>
           </li>
         </ol>
@@ -305,7 +343,7 @@
       <section class="doc-section" id="backups">
         <h2>Backups &amp; your data</h2>
         <ul class="doc-list">
-          <li>Your n8n data is <strong>backed up every day</strong>.</li>
+          <li>Your n8n data is <strong>backed up every day</strong>, and the <strong>last 10 days</strong> of backups are kept.</li>
           <li>We still recommend <strong>exporting your important workflows</strong> and keeping a copy on your side.</li>
           <li>If a package is not renewed, data is deleted <strong>7 days after the server is suspended</strong>.</li>
         </ul>
@@ -355,6 +393,8 @@
               <tr><td>Network traffic</td><td>Unlimited</td></tr>
               <tr><td>Setup time</td><td>Within 2 hours of payment, during business hours</td></tr>
               <tr><td>Renewal reminder</td><td>5 days before expiry</td></tr>
+              <tr><td>Monitoring dashboard</td><td>Included with every server</td></tr>
+              <tr><td>Backups kept</td><td>Daily, last 10 days</td></tr>
               <tr><td>Data kept after suspension</td><td>7 days, then permanently deleted</td></tr>
               <tr><td>Refunds after misuse</td><td>None</td></tr>
               <tr><td>Support scope</td><td>Server, n8n installation, login and backups only</td></tr>

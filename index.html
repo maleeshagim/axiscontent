@@ -270,9 +270,9 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
             </div>
             <h3>Backups &amp; firewall</h3>
-            <p>Rolling 7-day automated PostgreSQL backups and a UFW firewall, configured out of the box.</p>
+            <p>Daily automated backups, with the last 10 days kept, plus a UFW firewall configured out of the box.</p>
             <div class="days" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i class="is-today"></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-today"></i>
             </div>
           </article>
 
@@ -308,7 +308,7 @@
           <ul class="ticks">
             <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Docker, n8n (stable) and PostgreSQL 16</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Caddy reverse proxy with automatic Let's Encrypt SSL</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>UFW firewall and daily backups</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>UFW firewall and daily backups, kept for 10 days</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Unlimited network traffic, in and out</li>
           </ul>
         </div>
@@ -320,6 +320,81 @@
             <button type="button" class="terminal__replay" id="terminal-replay" aria-label="Replay provisioning animation">↻ Replay</button>
           </div>
           <pre class="terminal__body" id="terminal"><code></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Monitoring ===================== -->
+    <section class="section" id="monitoring">
+      <div class="container split split--flip">
+        <div class="split__copy reveal">
+          <span class="eyebrow">Live monitoring</span>
+          <h2 class="section__title">Watch your server's health in real time.</h2>
+          <p class="section__lead">
+            Every server comes with its own private monitoring dashboard. We send you the link together with your
+            n8n login, so you can check how your server is doing anytime, from any device.
+          </p>
+          <ul class="ticks">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>CPU and memory usage, live</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Disk space used and free</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Network traffic in and out</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>History charts to spot your busiest times</li>
+          </ul>
+        </div>
+
+        <div class="mon reveal" aria-label="Example of the monitoring dashboard">
+          <div class="mon__bar">
+            <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mon__host">your-n8n-server</span>
+            <span class="mon__live"><i aria-hidden="true"></i>Live</span>
+          </div>
+
+          <div class="mon__tiles">
+            <div class="mon__tile">
+              <span class="mon__label">CPU</span>
+              <strong class="mon__value"><span id="mon-cpu">18</span>%</strong>
+              <span class="mon__meter" aria-hidden="true"><i id="mon-cpu-bar" style="--v: 0.18"></i></span>
+              <span class="mon__sub">4 vCPU</span>
+            </div>
+            <div class="mon__tile">
+              <span class="mon__label">Memory</span>
+              <strong class="mon__value"><span id="mon-mem">2.8</span> GB</strong>
+              <span class="mon__meter mon__meter--pink" aria-hidden="true"><i id="mon-mem-bar" style="--v: 0.35"></i></span>
+              <span class="mon__sub">of 8 GB</span>
+            </div>
+            <div class="mon__tile">
+              <span class="mon__label">Disk</span>
+              <strong class="mon__value">18.4 GB</strong>
+              <span class="mon__meter mon__meter--blue" aria-hidden="true"><i style="--v: 0.18"></i></span>
+              <span class="mon__sub">of 100 GB</span>
+            </div>
+            <div class="mon__tile">
+              <span class="mon__label">Network</span>
+              <strong class="mon__value mon__value--net"><span id="mon-down">1.4</span>↓ <span id="mon-up">0.3</span>↑</strong>
+              <span class="mon__sub">MB/s · unlimited</span>
+            </div>
+          </div>
+
+          <div class="mon__chart">
+            <div class="mon__chart-head">
+              <span>Last hour</span>
+              <span class="mon__legend"><i class="is-cpu"></i>CPU <i class="is-mem"></i>Memory</span>
+            </div>
+            <svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="mon-cpu-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#E67E22" stop-opacity="0.35" />
+                  <stop offset="1" stop-color="#E67E22" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g class="mon__grid"><line x1="0" y1="27.5" x2="300" y2="27.5" /><line x1="0" y1="55" x2="300" y2="55" /><line x1="0" y1="82.5" x2="300" y2="82.5" /></g>
+              <path id="mon-cpu-area" fill="url(#mon-cpu-fill)" />
+              <polyline id="mon-mem-line" class="mon__line mon__line--mem" />
+              <polyline id="mon-cpu-line" class="mon__line mon__line--cpu" />
+            </svg>
+          </div>
+
+          <p class="mon__note">Example data. Your dashboard shows your own server.</p>
         </div>
       </div>
     </section>
@@ -339,15 +414,15 @@
               <h3>1 Month</h3>
               <span class="tag tag--muted">Flexible start</span>
             </header>
-            <p class="price"><span class="price__cur">Rs.</span><span class="price__num" data-count="3990" data-format>3,990</span></p>
-            <p class="price__per">Rs. 3,990 / month</p>
+            <p class="price"><span class="price__cur">Rs.</span><span class="price__num" data-count="4990" data-format>4,990</span></p>
+            <p class="price__per">Rs. 4,990 / month</p>
             <ul class="price-card__list">
               <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>4 vCPU · 8 GB RAM · 100 GB SSD</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Unlimited traffic</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>n8n Community Edition</li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Daily backups</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Daily backups (last 10 days)</li>
             </ul>
-            <button type="button" class="btn btn--ghost btn--block" data-order="1-Month Plan" data-price="Rs. 3,990">
+            <button type="button" class="btn btn--ghost btn--block" data-order="1-Month Plan" data-price="Rs. 4,990">
               <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>Order 1 month
             </button>
           </article>
@@ -357,15 +432,15 @@
               <h3>2 Months</h3>
               <span class="tag">Save Rs. 990</span>
             </header>
-            <p class="price"><span class="price__cur">Rs.</span><span class="price__num" data-count="6990" data-format>6,990</span></p>
-            <p class="price__per">Rs. 3,495 / month</p>
+            <p class="price"><span class="price__cur">Rs.</span><span class="price__num" data-count="8990" data-format>8,990</span></p>
+            <p class="price__per">Rs. 4,495 / month</p>
             <ul class="price-card__list">
               <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>4 vCPU · 8 GB RAM · 100 GB SSD</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Unlimited traffic</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>n8n Community Edition</li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Daily backups</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Daily backups (last 10 days)</li>
             </ul>
-            <button type="button" class="btn btn--ghost btn--block" data-order="2-Month Plan" data-price="Rs. 6,990">
+            <button type="button" class="btn btn--ghost btn--block" data-order="2-Month Plan" data-price="Rs. 8,990">
               <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>Order 2 months
             </button>
           </article>
@@ -376,15 +451,15 @@
               <h3>3 Months</h3>
               <span class="tag">Save Rs. 1,980</span>
             </header>
-            <p class="price"><span class="price__cur">Rs.</span><span class="price__num" data-count="9990" data-format>9,990</span></p>
-            <p class="price__per">Rs. 3,330 / month</p>
+            <p class="price"><span class="price__cur">Rs.</span><span class="price__num" data-count="12990" data-format>12,990</span></p>
+            <p class="price__per">Rs. 4,330 / month</p>
             <ul class="price-card__list">
               <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>4 vCPU · 8 GB RAM · 100 GB SSD</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Unlimited traffic</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>n8n Community Edition</li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Daily backups</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Daily backups (last 10 days)</li>
             </ul>
-            <button type="button" class="btn btn--primary btn--block" data-order="3-Month Plan" data-price="Rs. 9,990">
+            <button type="button" class="btn btn--primary btn--block" data-order="3-Month Plan" data-price="Rs. 12,990">
               <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>Order 3 months
             </button>
           </article>
@@ -422,7 +497,7 @@
           <li class="step reveal">
             <span class="step__num">04</span>
             <h3>Start building</h3>
-            <p>Open your live <code>https://</code> link and create your own private n8n owner account.</p>
+            <p>Open your live <code>https://</code> link, create your private n8n owner account, and check your monitoring dashboard.</p>
           </li>
         </ol>
       </div>
