@@ -845,14 +845,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (raf === null && visible && !document.hidden) raf = requestAnimationFrame(frame);
     };
 
-    const hint = $(".hero__hint");
-    const updateHint = () => {
-      if (!hint) return;
-      hint.lastChild.textContent = canDrag()
-        ? "Drag the nodes to rewire the workflow, or click to run it"
-        : "Move your cursor over the workflow, or click to run it";
-    };
-
     const resize = () => {
       const r = hero.getBoundingClientRect();
       W = Math.max(1, Math.floor(r.width));
@@ -865,7 +857,6 @@ document.addEventListener("DOMContentLoaded", () => {
         lastW = W;
         build();
       }
-      updateHint();
       if (raf === null) draw();
     };
 
@@ -957,7 +948,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if ("ResizeObserver" in window) new ResizeObserver(resize).observe(hero);
     else window.addEventListener("resize", resize);
-    finePointer.addEventListener?.("change", updateHint);
 
     document.addEventListener("visibilitychange", start);
     if ("IntersectionObserver" in window) {

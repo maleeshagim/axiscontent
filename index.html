@@ -194,10 +194,6 @@
           <li><strong><span data-count="100">100</span> GB</strong><span>SSD storage</span></li>
           <li><strong>∞</strong><span>Network traffic</span></li>
         </ul>
-
-        <p class="hero__hint reveal" aria-hidden="true">
-          <span class="hero__hint-dot"></span>Move your cursor over the workflow, or click to run it
-        </p>
       </div>
     </section>
 
@@ -582,15 +578,26 @@
     <section class="cta" id="cta">
       <div class="container">
         <div class="cta__box reveal">
-          <div class="cta__glow" aria-hidden="true"></div>
-          <h2>Ready to launch your n8n server?</h2>
-          <p>Message us on WhatsApp and we'll guide you through verification, payment and setup.</p>
-          <div class="cta__actions">
-            <a href="#pricing" class="btn btn--primary btn--lg" data-wa="Hi AXIS EDITION, I'm ready to launch my dedicated n8n server!">
+          <svg class="cta__art" viewBox="0 0 46 24" aria-hidden="true"><use href="#i-n8n" /></svg>
+
+          <div class="cta__content">
+            <span class="eyebrow">Get started</span>
+            <h2>Ready to launch your n8n server?</h2>
+            <p>Message us on WhatsApp and we'll guide you through verification, payment and setup.</p>
+            <ul class="cta__points">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Ready within 2 hours*</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Pay in LKR, no USD card</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Live monitoring included</li>
+            </ul>
+          </div>
+
+          <div class="cta__side">
+            <a href="#pricing" class="btn btn--primary btn--lg btn--block" data-wa="Hi AXIS EDITION, I'm ready to launch my dedicated n8n server!">
               <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
               Order on WhatsApp
             </a>
-            <a href="#pricing" class="btn btn--ghost btn--lg">Compare plans</a>
+            <a href="#pricing" class="btn btn--ghost btn--lg btn--block">Compare plans</a>
+            <p class="cta__small">* After payment, during business hours.</p>
           </div>
         </div>
       </div>
